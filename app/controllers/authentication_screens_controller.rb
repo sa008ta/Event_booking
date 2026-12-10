@@ -45,7 +45,7 @@ class AuthenticationScreensController < ApplicationController
   end
 
   def home
-    @events = Event.includes(:event_sessions).order(:id)
+    @events = Event.includes(event_sessions: :reservations).order(:id)
   end
 
   private

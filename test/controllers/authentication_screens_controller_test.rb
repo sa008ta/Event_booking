@@ -54,6 +54,17 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-event-id='job_fair'] li", count: 2
     assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
     assert_select "article[data-event-id='job_fair'] dd", text: "95人"
+    assert_select "article[data-event-id='job_fair'] dt", text: "残席合計"
+  end
+
+  test "event list totals remaining capacity across sessions" do
+    user = User.create!(@attributes)
+    Reservation.create!(user: user, event_session: event_sessions(:job_fair_tokyo))
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get home_url
+
+    assert_select "article[data-event-id='job_fair']", text: /合計定員.*95人.*残席合計.*94人/m
   end
 
   test "invalid registration shows errors without creating a user" do

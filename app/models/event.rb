@@ -7,4 +7,8 @@ class Event < ApplicationRecord
   def total_capacity
     event_sessions.sum(&:capacity)
   end
+
+  def total_remaining_capacity
+    event_sessions.sum(&:remaining_capacity)
+  end
 end
