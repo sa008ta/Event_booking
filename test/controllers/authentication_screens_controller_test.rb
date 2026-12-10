@@ -194,8 +194,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
 
     get calendar_url
     assert_response :success
-    assert_select "h2", "カレンダー"
-    assert_select "[role=status]", text: /準備中/
+    assert_select "h2", /\d{4}年\d{2}月/
     assert_select ".app-footer"
 
     get mypage_url

@@ -1,0 +1,91 @@
+<% content_for :title, "#{@date.strftime("%Y年%m月%d日")}の予定 - Event Booking" %>
+
+<main>
+  <header>
+    <h2><%= @date.strftime("%Y年%m月%d日") %>の予定</h2>
+  </header>
+
+  <%= link_to "カレンダーへ戻る",
+    calendar_path(month: @date.strftime("%Y-%m")),
+    class: "back-link" %>
+
+  <section class="day-section" aria-labelledby="reservation-title">
+    <h3 id="reservation-title">予約イベント</h3>
+    <% if @reservations.empty? %>
+      <p>予約イベントはありません。</p>
+    <% else %>
+      <% @reservations.each do |reservation| %>
+        <% event_session = reservation.event_session %>
+        <article class="day-item day-item--reservation">
+          <h4><%= event_session.event.name %></h4>
+          <p>
+            <%= event_session.start_at.strftime("%H:%M") %>
+            ・<%= event_session.location %>
+          </p>
+          <%= link_to "予約一覧で確認", my_reservations_path %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section class="day-section" aria-labelledby="personal-title">
+    <h3 id="personal-title">その他の予定</h3>
+    <% if @personal_schedules.empty? %>
+      <p>その他の予定はありません。</p>
+    <% else %>
+      <% @personal_schedules.each do |schedule| %>
+        <article class="day-item">
+          <h4><%= schedule.title %></h4>
+          <p><%= schedule.start_at.strftime("%H:%M") %></p>
+          <% if schedule.memo.present? %>
+            <p><%= schedule.memo %></p>
+          <% end %>
+          <%= link_to "編集",
+            schedule_path(date: @date, edit: schedule.id),
+            class: "secondary-action" %>
+          <%= button_to "削除",
+            personal_schedule_path(date: @date, id: schedule.id),
+            method: :delete,
+            class: "danger-action",
+            form: {
+              data: {
+                turbo_confirm: "この予定を削除しますか？"
+              }
+            } %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section class="schedule-form-section" aria-labelledby="schedule-form-title">
+    <h3 id="schedule-form-title"><%= @schedule.persisted? ? "予定を編集" : "予定を追加" %></h3>
+    <%= form_with model: @schedule,
+      url: (@schedule.persisted? ? personal_schedule_path(date: @date, id: @schedule.id) : schedules_path(date: @date)),
+      method: (@schedule.persisted? ? :patch : :post) do |form| %>
+      <% if @schedule.errors.any? %>
+        <ul class="form-errors" role="alert">
+          <% @schedule.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="form-field">
+        <%= form.label :title, "タイトル" %>
+        <%= form.text_field :title, required: true %>
+      </div>
+      <div class="form-field">
+        <%= form.label :start_at, "日時" %>
+        <%= form.datetime_local_field :start_at, required: true %>
+      </div>
+      <div class="form-field">
+        <%= form.label :memo, "メモ" %>
+        <%= form.text_area :memo, rows: 4 %>
+      </div>
+      <%= form.submit(@schedule.persisted? ? "更新する" : "保存する", class: "primary-action") %>
+    <% end %>
+    <% if @schedule.persisted? %>
+      <%= link_to "新しい予定を追加", schedule_path(date: @date), class: "back-link" %>
+    <% end %>
+  </section>
+</main>
