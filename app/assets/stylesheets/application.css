@@ -53,6 +53,11 @@ article {
   box-shadow: 0 4px 14px rgb(15 23 42 / 6%);
 }
 
+.event-card {
+  position: relative;
+  padding-bottom: 76px;
+}
+
 article h4 {
   margin: 0 0 8px;
   font-size: 1.35rem;
@@ -87,4 +92,88 @@ dd ul {
 
 dd li + li {
   margin-top: 4px;
+}
+
+.card-action,
+.back-link {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-action {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #fff;
+  background: #2563eb;
+}
+
+.event-detail {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #dbe2ea;
+}
+
+.event-detail h3 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.event-detail p {
+  color: #526071;
+  line-height: 1.7;
+}
+
+.event-session-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.event-session-list > h3 {
+  grid-column: 1 / -1;
+}
+
+.event-session-card {
+  margin: 0;
+}
+
+.event-session-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.event-session-heading h4 {
+  font-size: 1.1rem;
+}
+
+.availability {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #166534;
+  background: #dcfce7;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.availability--full {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.reservation-action {
+  width: 100%;
+  margin-top: 20px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #64748b;
+  background: #e2e8f0;
+  font-weight: 700;
 }

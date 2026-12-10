@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   post "sign_up", to: "authentication_screens#create_user"
   get "verification", to: "authentication_screens#verification", as: :verification
   get "home", to: "authentication_screens#home", as: :home
+  get "events/:event_id/event_sessions", to: "event_sessions#index", as: :event_sessions
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

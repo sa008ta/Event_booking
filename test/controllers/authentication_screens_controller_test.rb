@@ -97,4 +97,46 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to login_path
   end
+
+  test "event list links each event to its sessions" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get home_url
+
+    assert_select "a[href=?]", event_sessions_path(event_id: "job_fair"), text: "開催回を見る"
+  end
+
+  test "session list shows every session and remaining capacity" do
+    user = User.create!(@attributes)
+    event_session = event_sessions(:job_fair_tokyo)
+    Reservation.create!(user: user, event_session: event_session)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair")
+
+    assert_response :success
+    assert_select "h2", "就職説明会の開催回"
+    assert_select "article[data-event-session-id]", count: 2
+    assert_select "article[data-event-session-id='#{event_session.id}']", text: /受付中.*東京ドーム.*45人.*44人/m
+    assert_select "a[href=?]", home_path, text: "イベント一覧へ戻る"
+  end
+
+  test "session list shows full sessions" do
+    user = User.create!(@attributes)
+    event_session = event_sessions(:job_fair_tokyo)
+    event_session.update!(capacity: 1)
+    Reservation.create!(user: user, event_session: event_session)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair")
+
+    assert_select "article[data-event-session-id='#{event_session.id}']", text: /満席.*0人/m
+  end
+
+  test "session list requires a logged in user" do
+    get event_sessions_url(event_id: "job_fair")
+
+    assert_redirected_to login_path
+  end
 end

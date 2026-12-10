@@ -51,8 +51,4 @@ class AuthenticationScreensController < ApplicationController
   def user_params
     params.require(:user).permit(:student_num, :name, :email, :password, :password_confirmation)
   end
-
-  def require_login
-    redirect_to login_path unless User.exists?(id: session[:user_id])
-  end
 end
