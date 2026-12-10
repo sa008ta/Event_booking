@@ -4,12 +4,20 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
-  helper_method :current_user
+  helper_method :current_user, :favorite_label
 
   private
 
   def current_user
     @current_user ||= User.find_by(id: session[:user_id])
+  end
+
+  def favorite_label(favoritable)
+    if favoritable.is_a?(EventSession)
+      "この開催回"
+    else
+      favoritable.name
+    end
   end
 
   def require_login

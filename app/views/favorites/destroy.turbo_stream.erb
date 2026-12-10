@@ -1,0 +1,9 @@
+<% if @remove_from_list %>
+  <%= turbo_stream.remove @favorite_card_id %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@favoritable, :favorite) do %>
+    <%= render "shared/favorite_button",
+      favoritable: @favoritable,
+      favoritable_label: favorite_label(@favoritable) %>
+  <% end %>
+<% end %>

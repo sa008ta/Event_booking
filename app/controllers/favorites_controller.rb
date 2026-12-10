@@ -10,13 +10,25 @@ class FavoritesController < ApplicationController
 
   def create
     favoritable = favorite_scope.find(params[:favoritable_id])
-    current_user.favorites.find_or_create_by!(favoritable: favoritable)
-    redirect_back fallback_location: home_path
+    @favorite = current_user.favorites.find_or_create_by!(favoritable: favoritable)
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_back fallback_location: home_path }
+    end
   end
 
   def destroy
-    current_user.favorites.find(params[:id]).destroy!
-    redirect_back fallback_location: favorites_path
+    favorite = current_user.favorites.find(params[:id])
+    @favoritable = favorite.favoritable
+    @favorite_card_id = "favorite_card_#{favorite.id}"
+    @remove_from_list = params[:remove_from_list] == "true"
+    favorite.destroy!
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_back fallback_location: favorites_path }
+    end
   end
 
   private
