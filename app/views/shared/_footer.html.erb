@@ -18,7 +18,7 @@
   <% end %>
 
   <%= link_to mypage_path,
-    class: "footer-tab #{"footer-tab--active" if controller_name == "placeholder_screens" && action_name == "mypage"}" do %>
+    class: "footer-tab #{"footer-tab--active" if controller_name.in?(%w[mypages accounts user_reservations])}" do %>
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="8" r="4" />
       <path d="M4 21a8 8 0 0 1 16 0" />

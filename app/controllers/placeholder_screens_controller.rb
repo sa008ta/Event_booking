@@ -3,7 +3,4 @@ class PlaceholderScreensController < ApplicationController
 
   def calendar
   end
-
-  def mypage
-  end
 end
