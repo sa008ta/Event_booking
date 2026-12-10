@@ -55,7 +55,8 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
     assert_select "article[data-event-id='job_fair'] dd", text: "95人 / 95人"
     assert_select "article[data-event-id='job_fair'] dt", text: "残席"
-    assert_select "article[data-event-id='job_fair'] .favorite-button[disabled]"
+    assert_select "article[data-event-id='job_fair'] button.favorite-button:not([disabled])",
+      text: "☆"
   end
 
   test "event list totals remaining capacity across sessions" do
@@ -165,7 +166,9 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "就職説明会"
     assert_select "article[data-event-session-id]", count: 2
-    assert_select "article[data-event-session-id] .favorite-button[disabled]", count: 2
+    assert_select "article[data-event-session-id] button.favorite-button:not([disabled])",
+      count: 2,
+      text: "☆"
     assert_select "article[data-event-session-id='#{event_session.id}']", text: /受付中.*東京ドーム.*45人.*44人/m
     assert_select "a[href=?]", home_path, text: "イベント一覧へ戻る"
   end
