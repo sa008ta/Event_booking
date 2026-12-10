@@ -1,13 +1,12 @@
-<% content_for :title, "#{@event.name}の開催回 - Event Booking" %>
+<% content_for :title, "#{@event.name} - Event Booking" %>
 
 <main>
   <header>
     <h1>Event Booking</h1>
-    <h2><%= @event.name %>の開催回</h2>
+    <h2><%= @event.name %></h2>
   </header>
 
-  <section class="event-detail" aria-labelledby="event-detail-title">
-    <h3 id="event-detail-title"><%= @event.name %></h3>
+  <section class="event-detail" aria-label="<%= @event.name %>の概要">
     <p><%= @event.description %></p>
     <%= link_to "イベント一覧へ戻る", home_path, class: "back-link" %>
   </section>
