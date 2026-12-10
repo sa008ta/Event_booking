@@ -570,6 +570,45 @@ dd li + li {
   opacity: 0.75;
 }
 
+.filter-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid #dbe2ea;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.filter-field--wide {
+  grid-column: span 3;
+}
+
+.filter-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.filter-field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.filter-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+}
+
 .calendar-item {
   display: block;
   overflow: hidden;
@@ -619,6 +658,14 @@ dd li + li {
 }
 
 @media (max-width: 640px) {
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-field--wide {
+    grid-column: auto;
+  }
+
   .calendar-day {
     min-height: 84px;
     padding: 5px;

@@ -50,10 +50,49 @@ class AuthenticationScreensController < ApplicationController
   end
 
   def home
-    @events = Event.includes(event_sessions: :reservations).order(:id)
+    events = Event.includes(event_sessions: :reservations)
+    sessions = filter_sessions(EventSession.all)
+    @events = events.joins(:event_sessions)
+      .where(event_sessions: { id: sessions.select(:id) })
+      .distinct
+      .order(:id)
   end
 
   private
+
+  def filter_sessions(sessions)
+    sessions = sessions.where("event_sessions.location LIKE ?", "%#{location_filter}%") if location_filter.present?
+    sessions = sessions.where("event_sessions.start_at >= ? AND event_sessions.start_at < ?",
+      date_filter.beginning_of_day, (date_filter + 1.day).beginning_of_day) if date_filter
+    sessions = sessions.where("event_sessions.capacity >= ?", minimum_capacity) if minimum_capacity
+    return sessions if search_keyword.blank?
+
+    pattern = "%#{search_keyword}%"
+    sessions.joins(:event)
+      .where(
+        "events.name LIKE :pattern OR events.description LIKE :pattern OR " \
+          "event_sessions.location LIKE :pattern OR event_sessions.description LIKE :pattern",
+        pattern: pattern
+      )
+  end
+
+  def search_keyword
+    params[:keyword].to_s.strip
+  end
+
+  def location_filter
+    params[:location].to_s.strip
+  end
+
+  def date_filter
+    Date.parse(params[:date].to_s)
+  rescue Date::Error
+    nil
+  end
+
+  def minimum_capacity
+    Integer(params[:minimum_capacity], exception: false)&.then { |value| value if value.positive? }
+  end
 
   def redirect_authenticated_user
     redirect_to home_path if current_user

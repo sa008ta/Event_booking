@@ -5,6 +5,8 @@
     <h2>イベント一覧</h2>
   </header>
 
+  <%= render "shared/filter_form", url: home_path %>
+
   <% if @events.empty? %>
     <p role="status">該当するイベントが見つかりませんでした</p>
   <% else %>

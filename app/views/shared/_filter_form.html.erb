@@ -1,0 +1,31 @@
+<%= form_with url: url, method: :get, class: "filter-form" do |form| %>
+  <div class="filter-field filter-field--wide">
+    <%= form.label :keyword, "キーワード" %>
+    <%= form.search_field :keyword, value: params[:keyword], placeholder: "イベント名・説明・場所" %>
+  </div>
+
+  <div class="filter-field">
+    <%= form.label :location, "開催場所" %>
+    <%= form.search_field :location, value: params[:location], placeholder: "例: オンライン" %>
+  </div>
+
+  <div class="filter-field">
+    <%= form.label :date, "開催日" %>
+    <%= form.date_field :date, value: params[:date] %>
+  </div>
+
+  <div class="filter-field">
+    <%= form.label :minimum_capacity, "定員（人以上）" %>
+    <%= form.number_field :minimum_capacity,
+      value: params[:minimum_capacity],
+      min: 1,
+      placeholder: "例: 50" %>
+  </div>
+
+  <div class="filter-actions">
+    <%= form.submit "絞り込む", class: "primary-action" %>
+    <% if params.values_at(:keyword, :location, :date, :minimum_capacity).any?(&:present?) %>
+      <%= link_to "条件をクリア", url, class: "secondary-action" %>
+    <% end %>
+  </div>
+<% end %>
