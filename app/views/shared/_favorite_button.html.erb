@@ -1,0 +1,18 @@
+<%= turbo_frame_tag dom_id(favoritable, :favorite) do %>
+  <% favorite = current_user.favorites.find_by(favoritable: favoritable) %>
+  <% if favorite %>
+    <%= button_to "★", favorite_path(id: favorite.id),
+      method: :delete,
+      class: "favorite-button favorite-button--active",
+      aria: { label: "#{favoritable_label}をお気に入り解除" } %>
+  <% else %>
+    <%= button_to "☆", favorites_path,
+      method: :post,
+      params: {
+        favoritable_type: favoritable.class.name,
+        favoritable_id: favoritable.id
+      },
+      class: "favorite-button",
+      aria: { label: "#{favoritable_label}をお気に入り登録" } %>
+  <% end %>
+<% end %>

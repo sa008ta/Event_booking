@@ -42,6 +42,19 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "favorite creation replaces only the favorite button with turbo" do
+    event = events(:job_fair)
+
+    post favorites_url,
+      params: { favoritable_type: "Event", favoritable_id: event.id },
+      headers: { "ACCEPT" => "text/vnd.turbo-stream.html" }
+
+    assert_response :success
+    assert_includes response.media_type, "turbo-stream"
+    assert_includes response.body, "turbo-stream action=\"replace\""
+    assert_includes response.body, "favorite_event_#{event.id}"
+  end
+
   test "favorite list separates events and sessions" do
     event_favorite = Favorite.create!(user: @user, favoritable: events(:job_fair))
     session_favorite = Favorite.create!(user: @user, favoritable: event_sessions(:job_fair_tokyo))
@@ -61,6 +74,18 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to favorites_path
+  end
+
+  test "favorite removal from list removes only its card with turbo" do
+    favorite = Favorite.create!(user: @user, favoritable: events(:job_fair))
+
+    delete favorite_url(id: favorite.id),
+      params: { remove_from_list: true },
+      headers: { "ACCEPT" => "text/vnd.turbo-stream.html" }
+
+    assert_response :success
+    assert_includes response.body, "favorite_card_#{favorite.id}"
+    assert_includes response.body, "turbo-stream action=\"remove\""
   end
 
   test "another user's favorite cannot be removed" do

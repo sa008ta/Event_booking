@@ -410,6 +410,10 @@ article {
   font-size: 1.45rem;
 }
 
+turbo-frame {
+  display: contents;
+}
+
 .favorite-button--active {
   color: #d97706;
   border-color: #fbbf24;

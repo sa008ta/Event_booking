@@ -1,0 +1,5 @@
+<%= turbo_stream.replace dom_id(@favorite.favoritable, :favorite) do %>
+  <%= render "shared/favorite_button",
+    favoritable: @favorite.favoritable,
+    favoritable_label: favorite_label(@favorite.favoritable) %>
+<% end %>

@@ -12,7 +12,8 @@
     <% else %>
       <% @event_favorites.each do |favorite| %>
         <% event = favorite.favoritable %>
-        <article class="favorite-card" data-favorite-id="<%= favorite.id %>">
+        <article class="favorite-card" id="<%= "favorite_card_#{favorite.id}" %>"
+          data-favorite-id="<%= favorite.id %>">
           <div>
             <h4><%= event.name %></h4>
             <p><%= event.description %></p>
@@ -20,6 +21,7 @@
           </div>
           <%= button_to "お気に入り解除", favorite_path(id: favorite.id),
             method: :delete,
+            params: { remove_from_list: true },
             class: "secondary-action" %>
         </article>
       <% end %>
@@ -33,7 +35,8 @@
     <% else %>
       <% @event_session_favorites.each do |favorite| %>
         <% event_session = favorite.favoritable %>
-        <article class="favorite-card" data-favorite-id="<%= favorite.id %>">
+        <article class="favorite-card" id="<%= "favorite_card_#{favorite.id}" %>"
+          data-favorite-id="<%= favorite.id %>">
           <div>
             <h4><%= event_session.event.name %></h4>
             <p>
@@ -45,6 +48,7 @@
           </div>
           <%= button_to "お気に入り解除", favorite_path(id: favorite.id),
             method: :delete,
+            params: { remove_from_list: true },
             class: "secondary-action" %>
         </article>
       <% end %>
