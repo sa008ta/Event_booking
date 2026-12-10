@@ -5,10 +5,23 @@ class EventSessionsController < ApplicationController
     @event = Event
       .includes(:event_sessions)
       .find_by!(event_id: params[:event_id])
-    @event_sessions = filtered_sessions.includes(:reservations)
+    @event_sessions = sort_sessions(filtered_sessions.includes(:reservations))
   end
 
   private
+
+  def sort_sessions(sessions)
+    case params[:sort]
+    when "remaining_capacity"
+      sessions.to_a.sort_by { |session| -session.remaining_capacity }
+    when "capacity_desc"
+      sessions.reorder(capacity: :desc, start_at: :asc)
+    when "latest"
+      sessions.reorder(start_at: :desc)
+    else
+      sessions.reorder(:start_at)
+    end
+  end
 
   def filtered_sessions
     sessions = @event.event_sessions

@@ -10,8 +10,18 @@
     <%= link_to "イベント一覧へ戻る", home_path, class: "back-link" %>
   </section>
 
-  <%= render "shared/filter_form",
-    url: event_sessions_path(event_id: @event.event_id) %>
+  <div class="list-controls">
+    <%= render "shared/filter_form",
+      url: event_sessions_path(event_id: @event.event_id) %>
+    <%= render "shared/sort_form",
+      url: event_sessions_path(event_id: @event.event_id),
+      sort_options: [
+        [ "開催日時が早い順", "start_at" ],
+        [ "開催日時が遅い順", "latest" ],
+        [ "残席の多い順", "remaining_capacity" ],
+        [ "定員の多い順", "capacity_desc" ]
+      ] %>
+  </div>
 
   <% if @event_sessions.empty? %>
     <p role="status">該当する開催回が見つかりませんでした</p>

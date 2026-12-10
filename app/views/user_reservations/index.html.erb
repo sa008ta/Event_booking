@@ -5,6 +5,19 @@
     <h2>予約一覧</h2>
   </header>
 
+  <%= form_with url: my_reservations_path, method: :get, class: "sort-form" do |form| %>
+    <%= form.label :sort, "並べ替え" %>
+    <%= form.select :sort,
+      [
+        [ "開催日時が早い順", "event_date_asc" ],
+        [ "開催日時が遅い順", "event_date_desc" ],
+        [ "予約した日が新しい順", "reserved_newest" ],
+        [ "予約した日が古い順", "reserved_oldest" ]
+      ],
+      { selected: params[:sort].presence || "event_date_asc" } %>
+    <%= form.submit "並べ替える", class: "secondary-action" %>
+  <% end %>
+
   <section aria-labelledby="upcoming-title">
     <h3 id="upcoming-title">予約中のイベント</h3>
     <% if @upcoming_reservations.empty? %>
