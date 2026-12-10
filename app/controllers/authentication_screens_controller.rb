@@ -43,7 +43,7 @@ class AuthenticationScreensController < ApplicationController
   end
 
   def home
-    head :ok
+    @events = Event.includes(:event_sessions).order(:id)
   end
 
   private
