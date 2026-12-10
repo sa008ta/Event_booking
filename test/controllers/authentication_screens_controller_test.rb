@@ -188,16 +188,19 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
-  test "footer destinations require login and show placeholders" do
+  test "footer destinations require login and render their screens" do
     User.create!(@attributes)
     post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
 
-    [ [ calendar_url, "カレンダー" ], [ mypage_url, "マイページ" ] ].each do |url, heading|
-      get url
-      assert_response :success
-      assert_select "h2", heading
-      assert_select "[role=status]", text: /準備中/
-      assert_select ".app-footer"
-    end
+    get calendar_url
+    assert_response :success
+    assert_select "h2", "カレンダー"
+    assert_select "[role=status]", text: /準備中/
+    assert_select ".app-footer"
+
+    get mypage_url
+    assert_response :success
+    assert_select "h2", "マイページ"
+    assert_select ".app-footer"
   end
 end

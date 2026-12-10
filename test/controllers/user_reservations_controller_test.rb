@@ -50,9 +50,8 @@ class UserReservationsControllerTest < ActionDispatch::IntegrationTest
     reservation = Reservation.create!(user: other_user, event_session: @event_session)
 
     assert_no_difference "Reservation.count" do
-      assert_raises ActiveRecord::RecordNotFound do
-        delete cancel_reservation_url(id: reservation.id)
-      end
+      delete cancel_reservation_url(id: reservation.id)
     end
+    assert_response :not_found
   end
 end

@@ -32,7 +32,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".account-summary", text: /JS2510.*山田花子.*hanako@example.com/m
-    assert_select "input", count: 0
+    assert_select "input:not([type=hidden])", count: 0
     assert_select "a[href=?]", edit_account_path, text: "編集する"
 
     get edit_account_url
