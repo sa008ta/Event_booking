@@ -5,6 +5,8 @@ Rails.application.routes.draw do
   get "sign_up", to: "authentication_screens#sign_up", as: :sign_up
   post "sign_up", to: "authentication_screens#create_user"
   get "verification", to: "authentication_screens#verification", as: :verification
+  post "verification", to: "authentication_screens#verify_email"
+  post "verification/resend", to: "authentication_screens#resend_verification", as: :resend_verification
   get "home", to: "authentication_screens#home", as: :home
   get "events/:event_id/event_sessions", to: "event_sessions#index", as: :event_sessions
   get "event_sessions/:event_session_id/reservation", to: "reservations#new", as: :new_reservation

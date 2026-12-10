@@ -34,29 +34,53 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", verification_path, count: 0
   end
 
-  test "registration stores a hashed password and opens the event list" do
-    assert_difference "User.count", 1 do
+  test "registration stores a hashed password and sends verification code" do
+    assert_difference [ "User.count", "ActionMailer::Base.deliveries.size" ], 1 do
       post sign_up_url, params: { user: @attributes }
     end
 
     user = User.last
     assert_not_equal @attributes[:password], user.password_digest
     assert user.authenticate(@attributes[:password])
-    assert_redirected_to home_path
+    assert_not user.email_verified?
+    assert_redirected_to verification_path
     follow_redirect!
     assert_response :success
-    assert_select "article[data-event-id]", count: 3
-    assert_select ".app-header a[href=?]", home_path, text: /Event Booking/
-    assert_select ".app-footer a[href=?]", home_path, text: /イベント/
-    assert_select ".app-footer a[href=?]", calendar_path, text: /カレンダー/
-    assert_select ".app-footer a[href=?]", mypage_path, text: /マイページ/
-    assert_select "h4", "就職説明会"
-    assert_select "article[data-event-id='job_fair'] li", count: 2
-    assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
-    assert_select "article[data-event-id='job_fair'] dd", text: "95人 / 95人"
-    assert_select "article[data-event-id='job_fair'] dt", text: "残席"
-    assert_select "article[data-event-id='job_fair'] button.favorite-button:not([disabled])",
-      text: "☆"
+    assert_select "input[name='verification[code]']"
+    assert_select "form[action=?]", resend_verification_path
+    assert_match(/\d{6}/, ActionMailer::Base.deliveries.last.text_part.body.to_s)
+  end
+
+  test "verification code completes login" do
+    post sign_up_url, params: { user: @attributes }
+    user = User.last
+    code = user.issue_verification_code!
+
+    post verification_url, params: { verification: { code: code } }
+
+    assert_redirected_to home_path
+    assert user.reload.email_verified?
+  end
+
+  test "wrong verification code is rejected and limited to five attempts" do
+    post sign_up_url, params: { user: @attributes }
+    user = User.last
+    user.issue_verification_code!
+
+    5.times do
+      post verification_url, params: { verification: { code: "000000" } }
+      assert_response :unprocessable_entity
+    end
+    assert_equal 5, user.reload.verification_attempts
+  end
+
+  test "unverified user is sent to verification after correct login" do
+    user = User.create!(@attributes.merge(email_verified_at: nil))
+    user.issue_verification_code!
+
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    assert_redirected_to verification_path
   end
 
   test "event list totals remaining capacity across sessions" do

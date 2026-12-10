@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_000400) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_000500) do
   create_table "event_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.datetime "start_at", null: false
@@ -74,6 +74,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000400) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "role", default: 0, null: false
+    t.datetime "email_verified_at"
+    t.string "verification_code_digest"
+    t.datetime "verification_code_sent_at"
+    t.integer "verification_attempts", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["student_num"], name: "index_users_on_student_num", unique: true
   end
