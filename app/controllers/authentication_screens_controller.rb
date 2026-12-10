@@ -55,10 +55,25 @@ class AuthenticationScreensController < ApplicationController
     @events = events.joins(:event_sessions)
       .where(event_sessions: { id: sessions.select(:id) })
       .distinct
-      .order(:id)
+    @events = sort_events(@events)
   end
 
   private
+
+  def sort_events(events)
+    case params[:sort]
+    when "name"
+      events.order(:name)
+    when "start_at"
+      events.to_a.sort_by { |event| event.event_sessions.map(&:start_at).min }
+    when "remaining_capacity"
+      events.to_a.sort_by { |event| -event.total_remaining_capacity }
+    when "oldest"
+      events.order(:created_at)
+    else
+      events.order(created_at: :desc)
+    end
+  end
 
   def filter_sessions(sessions)
     sessions = sessions.where("event_sessions.location LIKE ?", "%#{location_filter}%") if location_filter.present?

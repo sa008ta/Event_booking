@@ -630,6 +630,27 @@ dd li + li {
   gap: 10px;
 }
 
+.sort-form {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.sort-form label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sort-form select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
 .calendar-item {
   display: block;
   overflow: hidden;

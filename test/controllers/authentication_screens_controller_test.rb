@@ -99,6 +99,17 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "[role=status]", text: "該当するイベントが見つかりませんでした"
   end
 
+  test "event list can be sorted by name" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get home_url, params: { sort: "name" }
+
+    assert_select "article[data-event-id] h4" do |headings|
+      assert_equal %w[キャリアセミナー 学校説明会 就職説明会], headings.map(&:text)
+    end
+  end
+
   test "invalid registration shows errors without creating a user" do
     User.create!(@attributes)
     assert_no_difference "User.count" do
@@ -242,6 +253,18 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[role=status]", text: "該当する開催回が見つかりませんでした"
+  end
+
+  test "session list can be sorted latest first" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair"), params: { sort: "latest" }
+
+    assert_select "article[data-event-session-id]" do |articles|
+      assert_equal event_sessions(:job_fair_osaka).id.to_s,
+        articles.first["data-event-session-id"]
+    end
   end
 
   test "session list requires a logged in user" do

@@ -10,6 +10,13 @@
   </div>
 
   <div class="filter-field">
+    <%= form.label :sort, "並べ替え" %>
+    <%= form.select :sort,
+      sort_options,
+      { selected: params[:sort].presence || sort_options.first.last } %>
+  </div>
+
+  <div class="filter-field">
     <%= form.label :start_date, "開始日" %>
     <%= form.date_field :start_date, value: params[:start_date] %>
   </div>
@@ -48,7 +55,8 @@
       :end_date,
       :month,
       :weekday,
-      :minimum_capacity
+      :minimum_capacity,
+      :sort
     ).any?(&:present?) %>
       <%= link_to "条件をクリア", url, class: "secondary-action" %>
     <% end %>
