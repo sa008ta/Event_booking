@@ -1,0 +1,28 @@
+<nav class="app-footer" aria-label="メインナビゲーション">
+  <%= link_to home_path,
+    class: "footer-tab #{"footer-tab--active" if controller_name.in?(%w[authentication_screens event_sessions reservations])}" do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+      <path d="m8 15 2 2 5-5" />
+    </svg>
+    <span>イベント</span>
+  <% end %>
+
+  <%= link_to calendar_path,
+    class: "footer-tab #{"footer-tab--active" if controller_name == "placeholder_screens" && action_name == "calendar"}" do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+      <path d="M8 13h2m4 0h2m-8 4h2m4 0h2" />
+    </svg>
+    <span>カレンダー</span>
+  <% end %>
+
+  <%= link_to mypage_path,
+    class: "footer-tab #{"footer-tab--active" if controller_name == "placeholder_screens" && action_name == "mypage"}" do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </svg>
+    <span>マイページ</span>
+  <% end %>
+</nav>

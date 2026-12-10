@@ -16,6 +16,8 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name='session[password]'][type='password']"
     assert_select "input[type='submit']:not([disabled])"
     assert_select "a[href=?]", sign_up_path
+    assert_select ".app-header", count: 0
+    assert_select ".app-footer", count: 0
   end
 
   test "registration screen displays the requested fields and login link" do
@@ -44,6 +46,10 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_response :success
     assert_select "article[data-event-id]", count: 3
+    assert_select ".app-header a[href=?]", home_path, text: /Event Booking/
+    assert_select ".app-footer a[href=?]", home_path, text: /イベント/
+    assert_select ".app-footer a[href=?]", calendar_path, text: /カレンダー/
+    assert_select ".app-footer a[href=?]", mypage_path, text: /マイページ/
     assert_select "h4", "就職説明会"
     assert_select "article[data-event-id='job_fair'] li", count: 2
     assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
@@ -98,6 +104,35 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
+  test "logged in user cannot open login or registration screens" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    [ root_url, login_url, sign_up_url ].each do |url|
+      get url
+      assert_redirected_to home_path
+    end
+  end
+
+  test "logged in user cannot register or log in again" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    assert_no_difference "User.count" do
+      post sign_up_url,
+        params: {
+          user: @attributes.merge(
+            student_num: "JS2503",
+            email: "another@example.com"
+          )
+        }
+    end
+    assert_redirected_to home_path
+
+    post login_url, params: { session: { identifier: "unknown", password: "wrong" } }
+    assert_redirected_to home_path
+  end
+
   test "event list links each event to its sessions" do
     User.create!(@attributes)
     post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
@@ -138,5 +173,18 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     get event_sessions_url(event_id: "job_fair")
 
     assert_redirected_to login_path
+  end
+
+  test "footer destinations require login and show placeholders" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    [ [ calendar_url, "カレンダー" ], [ mypage_url, "マイページ" ] ].each do |url, heading|
+      get url
+      assert_response :success
+      assert_select "h2", heading
+      assert_select "[role=status]", text: /準備中/
+      assert_select ".app-footer"
+    end
   end
 end
