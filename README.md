@@ -2,7 +2,7 @@
 
 ## セットアップ
 
-Ruby 3.4.12 と MySQL が必要です。`config/database.yml` に設定された
+Ruby 3.4.13 と MySQL が必要です。`config/database.yml` に設定された
 接続先を確認してください。開発・テスト用のMySQLユーザーを使う場合は、
 そのユーザー名とパスワードを環境変数 `DB_USERNAME` と `DB_PASSWORD` に設定します。
 設定しない場合は従来どおり root・パスワードなしで接続します。
