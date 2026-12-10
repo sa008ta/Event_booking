@@ -104,6 +104,35 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
+  test "logged in user cannot open login or registration screens" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    [ root_url, login_url, sign_up_url ].each do |url|
+      get url
+      assert_redirected_to home_path
+    end
+  end
+
+  test "logged in user cannot register or log in again" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    assert_no_difference "User.count" do
+      post sign_up_url,
+        params: {
+          user: @attributes.merge(
+            student_num: "JS2503",
+            email: "another@example.com"
+          )
+        }
+    end
+    assert_redirected_to home_path
+
+    post login_url, params: { session: { identifier: "unknown", password: "wrong" } }
+    assert_redirected_to home_path
+  end
+
   test "event list links each event to its sessions" do
     User.create!(@attributes)
     post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }

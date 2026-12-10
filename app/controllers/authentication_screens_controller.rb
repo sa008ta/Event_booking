@@ -1,4 +1,6 @@
 class AuthenticationScreensController < ApplicationController
+  before_action :redirect_authenticated_user,
+    only: %i[login sign_up create_user create_session]
   before_action :require_login, only: :home
 
   def login
@@ -47,6 +49,10 @@ class AuthenticationScreensController < ApplicationController
   end
 
   private
+
+  def redirect_authenticated_user
+    redirect_to home_path if current_user
+  end
 
   def user_params
     params.require(:user).permit(:student_num, :name, :email, :password, :password_confirmation)
