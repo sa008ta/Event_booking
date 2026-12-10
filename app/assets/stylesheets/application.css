@@ -662,10 +662,29 @@ dd li + li {
   background: #fff;
 }
 
+.filter-weekdays .weekday-sunday {
+  color: #dc2626;
+}
+
+.filter-weekdays .weekday-saturday {
+  color: #2563eb;
+}
+
 .filter-weekdays input:checked + span {
   border-color: #2563eb;
-  color: #fff;
-  background: #2563eb;
+  color: #334155;
+  background: #eff6ff;
+}
+
+.filter-weekdays input:checked + .weekday-sunday {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.filter-weekdays input:checked + .weekday-saturday {
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .filter-weekdays input:focus-visible + span {

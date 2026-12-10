@@ -32,7 +32,9 @@
           index,
           Array(params[:weekdays]).include?(index.to_s),
           id: "weekday-#{index}" %>
-        <span><%= name %></span>
+        <span class="<%= "weekday-sunday" if index.zero? %> <%= "weekday-saturday" if index == 6 %>">
+          <%= name %>
+        </span>
       </label>
     <% end %>
   </fieldset>
