@@ -355,6 +355,7 @@ dd li + li {
 }
 
 .mypage-menu,
+.account-summary,
 .account-form-section,
 .danger-zone {
   margin-bottom: 20px;
@@ -364,10 +365,14 @@ dd li + li {
   background: #fff;
 }
 
-.profile-summary h3,
+.account-summary h3,
 .account-form-section h3,
 .danger-zone h3 {
   margin-top: 0;
+}
+
+.account-summary .primary-action {
+  margin-top: 18px;
 }
 
 .mypage-menu {

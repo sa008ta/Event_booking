@@ -11,8 +11,9 @@ Rails.application.routes.draw do
   post "event_sessions/:event_session_id/reservation", to: "reservations#create", as: :reservation
   get "calendar", to: "placeholder_screens#calendar", as: :calendar
   get "mypage", to: "mypages#show", as: :mypage
-  get "account", to: "accounts#edit", as: :edit_account
-  patch "account", to: "accounts#update", as: :account
+  get "account", to: "accounts#show", as: :account
+  get "account/edit", to: "accounts#edit", as: :edit_account
+  patch "account", to: "accounts#update"
   delete "account", to: "accounts#destroy"
   delete "logout", to: "authentication_screens#destroy_session", as: :logout
   get "my_reservations", to: "user_reservations#index", as: :my_reservations

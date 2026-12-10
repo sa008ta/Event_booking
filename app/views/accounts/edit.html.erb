@@ -48,18 +48,5 @@
     <% end %>
   </section>
 
-  <section class="danger-zone" aria-labelledby="danger-zone-title">
-    <h3 id="danger-zone-title">アカウント削除</h3>
-    <p>アカウントを削除すると、予約もすべて削除されます。この操作は取り消せません。</p>
-    <%= button_to "アカウントを削除", account_path,
-      method: :delete,
-      class: "danger-action",
-      form: {
-        data: {
-          turbo_confirm: "アカウントとすべての予約を削除しますか？"
-        }
-      } %>
-  </section>
-
-  <%= link_to "マイページへ戻る", mypage_path, class: "back-link" %>
+  <%= link_to "変更せずに戻る", account_path, class: "back-link" %>
 </main>

@@ -11,7 +11,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     )
   end
 
-  test "mypage shows profile and account menus" do
+  test "mypage shows account menus without profile details" do
     login
 
     get mypage_url
@@ -19,10 +19,27 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "マイページ"
     assert_select ".profile-summary", count: 0
-    assert_select "a[href=?]", edit_account_path
+    assert_select "a[href=?]", account_path
     assert_select "a[href=?]", my_reservations_path
     assert_select ".mypage-menu-item--disabled", text: /お気に入り.*準備中/m
     assert_select "form[action=?]", logout_path
+  end
+
+  test "account information is read only until edit is selected" do
+    login
+
+    get account_url
+
+    assert_response :success
+    assert_select ".account-summary", text: /JS2510.*山田花子.*hanako@example.com/m
+    assert_select "input", count: 0
+    assert_select "a[href=?]", edit_account_path, text: "編集する"
+
+    get edit_account_url
+
+    assert_response :success
+    assert_select "input[name='user[name]']"
+    assert_select "input[name='user[email]']"
   end
 
   test "account can be updated without changing password" do
@@ -31,7 +48,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     patch account_url,
       params: { user: { name: "更新花子", email: "updated@example.com" } }
 
-    assert_redirected_to mypage_path
+    assert_redirected_to account_path
     @user.reload
     assert_equal "更新花子", @user.name
     assert_equal "updated@example.com", @user.email
@@ -58,7 +75,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
         }
       }
 
-    assert_redirected_to mypage_path
+    assert_redirected_to account_path
     assert @user.reload.authenticate("newpassword123")
   end
 

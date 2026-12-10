@@ -1,6 +1,10 @@
 class AccountsController < ApplicationController
   before_action :require_login
 
+  def show
+    @user = current_user
+  end
+
   def edit
     @user = current_user
   end
@@ -9,7 +13,7 @@ class AccountsController < ApplicationController
     @user = current_user
 
     if @user.update(account_params)
-      redirect_to mypage_path, notice: "アカウント情報を更新しました"
+      redirect_to account_path, notice: "アカウント情報を更新しました"
     else
       render :edit, status: :unprocessable_entity
     end
