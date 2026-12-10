@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   get "mypage", to: "mypages#show", as: :mypage
   get "account", to: "accounts#show", as: :account
   get "account/edit", to: "accounts#edit", as: :edit_account
+  get "account/delete", to: "accounts#confirm_destroy", as: :confirm_account_deletion
   patch "account", to: "accounts#update"
   delete "account", to: "accounts#destroy"
   delete "logout", to: "authentication_screens#destroy_session", as: :logout

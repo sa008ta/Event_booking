@@ -34,6 +34,8 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to home_path
     assert Reservation.exists?(user: @user, event_session: @event_session)
+    follow_redirect!
+    assert_select ".flash-message", text: "予約が完了しました"
   end
 
   test "duplicate reservation is rejected" do

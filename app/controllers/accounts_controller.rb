@@ -22,6 +22,10 @@ class AccountsController < ApplicationController
     render :edit, status: :unprocessable_entity
   end
 
+  def confirm_destroy
+    @user = current_user
+  end
+
   def destroy
     current_user.destroy!
     reset_session

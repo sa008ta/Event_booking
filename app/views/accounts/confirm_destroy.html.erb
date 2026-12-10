@@ -1,0 +1,18 @@
+<% content_for :title, "アカウント削除の確認 - Event Booking" %>
+
+<main class="confirmation-page">
+  <section class="confirmation-card" aria-labelledby="delete-account-title">
+    <h1 id="delete-account-title">アカウントを削除します</h1>
+    <p>
+      <strong><%= @user.name %></strong> さんのアカウントとすべての予約を削除します。
+    </p>
+    <p>この操作は取り消せません。よろしいですか？</p>
+
+    <div class="confirmation-actions">
+      <%= link_to "いいえ", account_path, class: "secondary-action" %>
+      <%= button_to "はい、削除します", account_path,
+        method: :delete,
+        class: "danger-action" %>
+    </div>
+  </section>
+</main>
