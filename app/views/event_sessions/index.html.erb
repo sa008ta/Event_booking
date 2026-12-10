@@ -44,9 +44,15 @@
             <dd><%= event_session.remaining_capacity %>人</dd>
           </dl>
 
-          <button class="reservation-action" type="button" disabled>
-            予約機能は準備中
-          </button>
+          <% if event_session.full? %>
+            <button class="reservation-action" type="button" disabled>満席</button>
+          <% elsif event_session.reservations.exists?(user: current_user) %>
+            <button class="reservation-action" type="button" disabled>予約済み</button>
+          <% else %>
+            <%= link_to "予約する",
+              new_reservation_path(event_session_id: event_session.id),
+              class: "reservation-action reservation-action--active" %>
+          <% end %>
         </article>
       <% end %>
     </section>

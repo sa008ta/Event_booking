@@ -168,6 +168,8 @@ dd li + li {
 }
 
 .reservation-action {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
   margin-top: 20px;
   padding: 11px 16px;
@@ -176,4 +178,63 @@ dd li + li {
   color: #64748b;
   background: #e2e8f0;
   font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.reservation-action--active,
+.primary-action {
+  color: #fff;
+  background: #2563eb;
+}
+
+.reservation-summary,
+.participant-summary,
+.reservation-terms {
+  margin-bottom: 20px;
+  padding: 24px;
+  border: 1px solid #dbe2ea;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.reservation-summary h3,
+.participant-summary h3,
+.reservation-terms h3 {
+  margin-top: 0;
+}
+
+.form-error {
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.reservation-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primary-action,
+.secondary-action {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secondary-action {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.primary-action:disabled {
+  color: #64748b;
+  background: #e2e8f0;
 }
