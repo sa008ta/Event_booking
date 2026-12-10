@@ -39,11 +39,11 @@ class AuthenticationScreensController < ApplicationController
       @login_error = "メールアドレス・学籍番号かパスワードが違います"
       render :login, status: :unprocessable_entity
     end
+  end
 
-    def destroy_session
-      reset_session
-      redirect_to login_path, notice: "ログアウトしました"
-    end
+  def destroy_session
+    reset_session
+    redirect_to login_path, notice: "ログアウトしました"
   end
 
   def verification

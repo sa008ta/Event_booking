@@ -61,5 +61,4 @@ class EventSessionsController < ApplicationController
       Integer(value, exception: false)&.then { |weekday| weekday if weekday.between?(0, 6) }
     end.uniq
   end
-
 end
