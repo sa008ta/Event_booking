@@ -5,18 +5,6 @@
     <h2>マイページ</h2>
   </header>
 
-  <section class="profile-summary" aria-labelledby="profile-summary-title">
-    <h3 id="profile-summary-title"><%= current_user.name %></h3>
-    <dl>
-      <dt>学籍番号</dt>
-      <dd><%= current_user.student_num %></dd>
-      <dt>メールアドレス</dt>
-      <dd><%= current_user.email %></dd>
-      <dt>予約件数</dt>
-      <dd><%= @reservation_count %>件</dd>
-    </dl>
-  </section>
-
   <nav class="mypage-menu" aria-label="マイページメニュー">
     <%= link_to edit_account_path, class: "mypage-menu-item" do %>
       <span>アカウント情報</span>
@@ -26,6 +14,10 @@
       <span>予約一覧</span>
       <span aria-hidden="true">›</span>
     <% end %>
+    <span class="mypage-menu-item mypage-menu-item--disabled">
+      <span>お気に入り</span>
+      <span aria-hidden="true">準備中</span>
+    </span>
   </nav>
 
   <%= button_to "ログアウト", logout_path,

@@ -18,9 +18,10 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h2", "マイページ"
-    assert_select ".profile-summary", text: /山田花子.*JS2510.*hanako@example.com.*0件/m
+    assert_select ".profile-summary", count: 0
     assert_select "a[href=?]", edit_account_path
     assert_select "a[href=?]", my_reservations_path
+    assert_select ".mypage-menu-item--disabled", text: /お気に入り.*準備中/m
     assert_select "form[action=?]", logout_path
   end
 

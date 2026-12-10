@@ -15,6 +15,10 @@
   font-family: sans-serif;
 }
 
+.mypage-menu-item--disabled {
+  color: #94a3b8;
+}
+
 body {
   margin: 0;
 }
@@ -145,6 +149,29 @@ article {
   padding-bottom: 76px;
 }
 
+.favorite-button {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #dbe2ea;
+  border-radius: 50%;
+  color: #94a3b8;
+  background: #fff;
+  font: inherit;
+  font-size: 1.45rem;
+}
+
+.event-card h4,
+.event-session-card h4 {
+  padding-right: 48px;
+}
+
 article h4 {
   margin: 0 0 8px;
   font-size: 1.35rem;
@@ -225,6 +252,7 @@ dd li + li {
 }
 
 .event-session-card {
+  position: relative;
   margin: 0;
 }
 
@@ -326,7 +354,6 @@ dd li + li {
   background: #e2e8f0;
 }
 
-.profile-summary,
 .mypage-menu,
 .account-form-section,
 .danger-zone {
