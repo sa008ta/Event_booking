@@ -13,7 +13,7 @@
       <h3 id="event-list-title">募集中のイベント</h3>
 
       <% @events.each do |event| %>
-        <article data-event-id="<%= event.event_id %>">
+        <article class="event-card" data-event-id="<%= event.event_id %>">
           <h4><%= event.name %></h4>
           <p><%= event.description %></p>
 
@@ -34,6 +34,9 @@
             <dt>合計定員</dt>
             <dd><%= event.total_capacity %>人</dd>
           </dl>
+
+          <%= link_to "開催回を見る", event_sessions_path(event_id: event.event_id),
+            class: "card-action" %>
         </article>
       <% end %>
     </section>

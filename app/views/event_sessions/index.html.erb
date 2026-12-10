@@ -1,0 +1,55 @@
+<% content_for :title, "#{@event.name}の開催回 - Event Booking" %>
+
+<main>
+  <header>
+    <h1>Event Booking</h1>
+    <h2><%= @event.name %>の開催回</h2>
+  </header>
+
+  <section class="event-detail" aria-labelledby="event-detail-title">
+    <h3 id="event-detail-title"><%= @event.name %></h3>
+    <p><%= @event.description %></p>
+    <%= link_to "イベント一覧へ戻る", home_path, class: "back-link" %>
+  </section>
+
+  <% if @event.event_sessions.empty? %>
+    <p role="status">現在、開催予定はありません</p>
+  <% else %>
+    <section class="event-session-list" aria-labelledby="event-session-list-title">
+      <h3 id="event-session-list-title">開催回一覧</h3>
+
+      <% @event.event_sessions.each do |event_session| %>
+        <article class="event-session-card"
+          data-event-session-id="<%= event_session.id %>">
+          <div class="event-session-heading">
+            <h4>
+              <time datetime="<%= event_session.start_at.iso8601 %>">
+                <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+              </time>
+            </h4>
+            <span class="availability <%= "availability--full" if event_session.full? %>">
+              <%= event_session.full? ? "満席" : "受付中" %>
+            </span>
+          </div>
+
+          <% if event_session.description.present? %>
+            <p><%= event_session.description %></p>
+          <% end %>
+
+          <dl>
+            <dt>開催場所</dt>
+            <dd><%= event_session.location %></dd>
+            <dt>定員</dt>
+            <dd><%= event_session.capacity %>人</dd>
+            <dt>残席</dt>
+            <dd><%= event_session.remaining_capacity %>人</dd>
+          </dl>
+
+          <button class="reservation-action" type="button" disabled>
+            予約機能は準備中
+          </button>
+        </article>
+      <% end %>
+    </section>
+  <% end %>
+</main>

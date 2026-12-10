@@ -4,4 +4,10 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  private
+
+  def require_login
+    redirect_to login_path unless User.exists?(id: session[:user_id])
+  end
 end
