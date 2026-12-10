@@ -31,20 +31,20 @@
     <%= form.month_field :month, value: params[:month] %>
   </div>
 
-  <div class="filter-field">
-    <%= form.label :weekday, "曜日" %>
-    <%= form.select :weekday,
-      %w[日曜日 月曜日 火曜日 水曜日 木曜日 金曜日 土曜日].each_with_index.map { |name, index| [ name, index ] },
-      { include_blank: "すべて", selected: params[:weekday] } %>
-  </div>
-
-  <div class="filter-field">
-    <%= form.label :minimum_capacity, "定員（人以上）" %>
-    <%= form.number_field :minimum_capacity,
-      value: params[:minimum_capacity],
-      min: 1,
-      placeholder: "例: 50" %>
-  </div>
+  <fieldset class="filter-field filter-weekdays">
+    <legend>曜日</legend>
+    <% %w[日 月 火 水 木 金 土].each_with_index do |name, index| %>
+      <label>
+        <%= check_box_tag "weekdays[]",
+          index,
+          Array(params[:weekdays]).include?(index.to_s),
+          id: "weekday-#{index}" %>
+        <span class="<%= "weekday-sunday" if index.zero? %> <%= "weekday-saturday" if index == 6 %>">
+          <%= name %>
+        </span>
+      </label>
+    <% end %>
+  </fieldset>
 
   <div class="filter-actions">
     <%= form.submit "絞り込む", class: "primary-action" %>
@@ -54,10 +54,8 @@
       :start_date,
       :end_date,
       :month,
-      :weekday,
-      :minimum_capacity,
       :sort
-    ).any?(&:present?) %>
+    ).any?(&:present?) || Array(params[:weekdays]).any? %>
       <%= link_to "条件をクリア", url, class: "secondary-action" %>
     <% end %>
   </div>
