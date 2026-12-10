@@ -80,7 +80,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
         start_date: "2027-01-20",
         end_date: "2027-01-31",
         month: "2027-01",
-        weekday: 0
+        weekdays: [ 0, 6 ]
       }
 
     assert_response :success
@@ -224,7 +224,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
         start_date: "2027-01-20",
         end_date: "2027-01-31",
         month: "2027-01",
-        weekday: 0
+        weekdays: [ 0, 6 ]
       }
 
     assert_response :success

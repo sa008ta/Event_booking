@@ -18,7 +18,12 @@ class EventSessionsController < ApplicationController
     sessions = sessions.where(
       start_at: month_filter.beginning_of_month...month_filter.next_month.beginning_of_month
     ) if month_filter
-    sessions = sessions.where("DAYOFWEEK(start_at) = ?", weekday_filter + 1) if weekday_filter
+    if weekday_filters.any?
+      sessions = sessions.where(
+        "DAYOFWEEK(start_at) IN (?)",
+        weekday_filters.map { |weekday| weekday + 1 }
+      )
+    end
     return sessions if search_keyword.blank?
 
     pattern = "%#{search_keyword}%"
@@ -51,8 +56,10 @@ class EventSessionsController < ApplicationController
     nil
   end
 
-  def weekday_filter
-    Integer(params[:weekday], exception: false)&.then { |value| value if value.between?(0, 6) }
+  def weekday_filters
+    Array(params[:weekdays]).filter_map do |value|
+      Integer(value, exception: false)&.then { |weekday| weekday if weekday.between?(0, 6) }
+    end.uniq
   end
 
 end
