@@ -100,6 +100,18 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
+  test "account deletion requires an in-app confirmation" do
+    login
+
+    get confirm_account_deletion_url
+
+    assert_response :success
+    assert_select "h1", "アカウントを削除します"
+    assert_select ".confirmation-actions a", text: "いいえ"
+    assert_select ".confirmation-actions form[action=?]", account_path
+    assert_select ".confirmation-actions button", text: "はい、削除します"
+  end
+
   private
 
   def login

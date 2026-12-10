@@ -18,7 +18,7 @@ class ReservationsController < ApplicationController
     end
 
     if @reservation
-      redirect_to home_path
+      redirect_to home_path, notice: "予約が完了しました"
     else
       render :new, status: :unprocessable_entity
     end
