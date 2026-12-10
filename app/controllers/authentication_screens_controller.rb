@@ -70,7 +70,6 @@ class AuthenticationScreensController < ApplicationController
       month_filter.next_month.beginning_of_month
     ) if month_filter
     sessions = sessions.where("DAYOFWEEK(event_sessions.start_at) = ?", weekday_filter + 1) if weekday_filter
-    sessions = sessions.where("event_sessions.capacity >= ?", minimum_capacity) if minimum_capacity
     return sessions if search_keyword.blank?
 
     pattern = "%#{search_keyword}%"
@@ -110,10 +109,6 @@ class AuthenticationScreensController < ApplicationController
 
   def weekday_filter
     Integer(params[:weekday], exception: false)&.then { |value| value if value.between?(0, 6) }
-  end
-
-  def minimum_capacity
-    Integer(params[:minimum_capacity], exception: false)&.then { |value| value if value.positive? }
   end
 
   def redirect_authenticated_user

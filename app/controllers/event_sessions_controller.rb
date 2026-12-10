@@ -19,7 +19,6 @@ class EventSessionsController < ApplicationController
       start_at: month_filter.beginning_of_month...month_filter.next_month.beginning_of_month
     ) if month_filter
     sessions = sessions.where("DAYOFWEEK(start_at) = ?", weekday_filter + 1) if weekday_filter
-    sessions = sessions.where("capacity >= ?", minimum_capacity) if minimum_capacity
     return sessions if search_keyword.blank?
 
     pattern = "%#{search_keyword}%"
@@ -56,7 +55,4 @@ class EventSessionsController < ApplicationController
     Integer(params[:weekday], exception: false)&.then { |value| value if value.between?(0, 6) }
   end
 
-  def minimum_capacity
-    Integer(params[:minimum_capacity], exception: false)&.then { |value| value if value.positive? }
-  end
 end
