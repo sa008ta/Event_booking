@@ -1,19 +1,21 @@
 <% content_for :title, "イベント一覧 - Event Booking" %>
 
 <main>
-  <header>
+  <header class="list-heading">
     <h2>イベント一覧</h2>
+    <div class="list-heading-actions">
+      <%= render "shared/filter_form", url: home_path %>
+      <%= render "shared/sort_form",
+        url: home_path,
+        sort_options: [
+          [ "新規順", "newest" ],
+          [ "登録の古い順", "oldest" ],
+          [ "イベント名順", "name" ],
+          [ "開催日時順", "start_at" ],
+          [ "残席の多い順", "remaining_capacity" ]
+        ] %>
+    </div>
   </header>
-
-  <%= render "shared/filter_form",
-    url: home_path,
-    sort_options: [
-      [ "新規順", "newest" ],
-      [ "登録の古い順", "oldest" ],
-      [ "イベント名順", "name" ],
-      [ "開催日時順", "start_at" ],
-      [ "残席の多い順", "remaining_capacity" ]
-    ] %>
 
   <% if @events.empty? %>
     <p role="status">該当するイベントが見つかりませんでした</p>

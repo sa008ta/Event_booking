@@ -1,62 +1,71 @@
-<%= form_with url: url, method: :get, class: "filter-form" do |form| %>
-  <div class="filter-field filter-field--wide">
-    <%= form.label :keyword, "キーワード" %>
-    <%= form.search_field :keyword, value: params[:keyword], placeholder: "イベント名・説明・場所" %>
-  </div>
+<details class="filter-panel" <%= "open" if params.slice(
+  :keyword,
+  :location,
+  :start_date,
+  :end_date,
+  :month,
+  :weekdays
+).values.any?(&:present?) %>>
+  <summary class="filter-toggle" aria-label="絞り込み条件を開く">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m16 16 5 5"></path>
+    </svg>
+  </summary>
+  <%= form_with url: url, method: :get, class: "filter-form" do |form| %>
+    <div class="filter-field filter-field--wide">
+      <%= form.label :keyword, "キーワード" %>
+      <%= form.search_field :keyword, value: params[:keyword], placeholder: "イベント名・説明・場所" %>
+    </div>
 
-  <div class="filter-field">
-    <%= form.label :location, "開催場所" %>
-    <%= form.search_field :location, value: params[:location], placeholder: "例: オンライン" %>
-  </div>
+    <div class="filter-field">
+      <%= form.label :location, "開催場所" %>
+      <%= form.search_field :location, value: params[:location], placeholder: "例: オンライン" %>
+    </div>
 
-  <div class="filter-field">
-    <%= form.label :sort, "並べ替え" %>
-    <%= form.select :sort,
-      sort_options,
-      { selected: params[:sort].presence || sort_options.first.last } %>
-  </div>
+  <%= form.hidden_field :sort, value: params[:sort] if params[:sort].present? %>
 
-  <div class="filter-field">
-    <%= form.label :start_date, "開始日" %>
-    <%= form.date_field :start_date, value: params[:start_date] %>
-  </div>
+    <div class="filter-field">
+      <%= form.label :start_date, "開始日" %>
+      <%= form.date_field :start_date, value: params[:start_date] %>
+    </div>
 
-  <div class="filter-field">
-    <%= form.label :end_date, "終了日" %>
-    <%= form.date_field :end_date, value: params[:end_date] %>
-  </div>
+    <div class="filter-field">
+      <%= form.label :end_date, "終了日" %>
+      <%= form.date_field :end_date, value: params[:end_date] %>
+    </div>
 
-  <div class="filter-field">
-    <%= form.label :month, "開催月" %>
-    <%= form.month_field :month, value: params[:month] %>
-  </div>
+    <div class="filter-field">
+      <%= form.label :month, "開催月" %>
+      <%= form.month_field :month, value: params[:month] %>
+    </div>
 
-  <fieldset class="filter-field filter-weekdays">
-    <legend>曜日</legend>
-    <% %w[日 月 火 水 木 金 土].each_with_index do |name, index| %>
-      <label>
-        <%= check_box_tag "weekdays[]",
-          index,
-          Array(params[:weekdays]).include?(index.to_s),
-          id: "weekday-#{index}" %>
-        <span class="<%= "weekday-sunday" if index.zero? %> <%= "weekday-saturday" if index == 6 %>">
-          <%= name %>
-        </span>
-      </label>
-    <% end %>
-  </fieldset>
+    <fieldset class="filter-field filter-weekdays">
+      <legend>曜日</legend>
+      <% %w[日 月 火 水 木 金 土].each_with_index do |name, index| %>
+        <label>
+          <%= check_box_tag "weekdays[]",
+            index,
+            Array(params[:weekdays]).include?(index.to_s),
+            id: "weekday-#{index}" %>
+          <span class="<%= "weekday-sunday" if index.zero? %> <%= "weekday-saturday" if index == 6 %>">
+            <%= name %>
+          </span>
+        </label>
+      <% end %>
+    </fieldset>
 
-  <div class="filter-actions">
-    <%= form.submit "絞り込む", class: "primary-action" %>
-    <% if params.values_at(
-      :keyword,
-      :location,
-      :start_date,
-      :end_date,
-      :month,
-      :sort
-    ).any?(&:present?) || Array(params[:weekdays]).any? %>
-      <%= link_to "条件をクリア", url, class: "secondary-action" %>
-    <% end %>
-  </div>
-<% end %>
+    <div class="filter-actions">
+      <%= form.submit "絞り込む", class: "primary-action" %>
+      <% if params.values_at(
+        :keyword,
+        :location,
+        :start_date,
+        :end_date,
+        :month
+      ).any?(&:present?) || Array(params[:weekdays]).any? %>
+        <%= link_to "条件をクリア", url, class: "secondary-action" %>
+      <% end %>
+    </div>
+  <% end %>
+</details>

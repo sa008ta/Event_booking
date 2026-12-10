@@ -1,0 +1,16 @@
+<%= form_with url: url, method: :get, class: "sort-form" do |form| %>
+  <% params.except(:controller, :action, :sort).each do |key, value| %>
+    <% Array(value).each do |item| %>
+      <%= hidden_field_tag(key.ends_with?("[]") ? key : "#{key}#{value.is_a?(Array) ? "[]" : ""}", item) %>
+    <% end %>
+  <% end %>
+  <%= form.label :sort, "並べ替え" %>
+  <%= form.select :sort,
+    sort_options,
+    {
+      selected: params[:sort].presence || sort_options.first.last
+    },
+    {
+      onchange: "this.form.requestSubmit()"
+    } %>
+<% end %>
