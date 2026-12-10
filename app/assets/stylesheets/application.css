@@ -544,9 +544,30 @@ dd li + li {
 }
 
 .calendar-date {
-  display: block;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
   margin-bottom: 7px;
+  border-radius: 50%;
   font-weight: 700;
+}
+
+.calendar-day--saturday .calendar-date {
+  color: #2563eb;
+}
+
+.calendar-day--sunday .calendar-date {
+  color: #dc2626;
+}
+
+.calendar-day--today .calendar-date {
+  color: #fff;
+  background: #dc2626;
+}
+
+.calendar-day--today.calendar-day--outside .calendar-date {
+  opacity: 0.75;
 }
 
 .calendar-item {

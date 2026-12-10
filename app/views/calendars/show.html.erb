@@ -24,7 +24,13 @@
       <% schedules = @schedules.select { |schedule| schedule.start_at.to_date == date } %>
       <% reservations = @reservations.select { |reservation| reservation.event_session.start_at.to_date == date } %>
       <%= link_to schedule_path(date: date),
-        class: "calendar-day #{"calendar-day--outside" unless date.month == @month.month}",
+        class: [
+          "calendar-day",
+          ("calendar-day--outside" unless date.month == @month.month),
+          ("calendar-day--saturday" if date.saturday?),
+          ("calendar-day--sunday" if date.sunday?),
+          ("calendar-day--today" if date == Date.current)
+        ].compact.join(" "),
         aria: { label: "#{date.strftime("%Y年%m月%d日")}の予定" } do %>
         <span class="calendar-date"><%= date.day %></span>
         <% reservations.each do |reservation| %>
