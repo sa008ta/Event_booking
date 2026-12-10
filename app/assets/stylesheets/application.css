@@ -19,6 +19,11 @@ body {
   margin: 0;
 }
 
+body.signed-in {
+  padding-top: 64px;
+  padding-bottom: 76px;
+}
+
 main {
   max-width: 960px;
   margin: 0 auto;
@@ -38,6 +43,88 @@ header h1 {
 header h2 {
   margin: 8px 0 0;
   font-size: 2rem;
+}
+
+.app-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  margin: 0;
+  padding: 0 max(20px, calc((100vw - 960px) / 2));
+  border-bottom: 1px solid #dbe2ea;
+  background: rgb(255 255 255 / 96%);
+  box-sizing: border-box;
+  backdrop-filter: blur(8px);
+}
+
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1e3a8a;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.app-logo-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: #2563eb;
+  font-size: 0.8rem;
+}
+
+.app-footer {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 72px;
+  border-top: 1px solid #dbe2ea;
+  background: rgb(255 255 255 / 98%);
+  box-shadow: 0 -4px 14px rgb(15 23 42 / 6%);
+}
+
+.footer-tab {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-tab svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.footer-tab--active {
+  color: #2563eb;
+}
+
+.placeholder-screen {
+  min-height: 360px;
 }
 
 section > h3 {
