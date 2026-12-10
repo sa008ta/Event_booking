@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_000300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_000400) do
   create_table "event_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.datetime "start_at", null: false
@@ -59,7 +59,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000300) do
     t.bigint "event_session_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "reminder_sent_at"
     t.index ["event_session_id"], name: "index_reservations_on_event_session_id"
+    t.index ["reminder_sent_at"], name: "index_reservations_on_reminder_sent_at"
     t.index ["user_id", "event_session_id"], name: "index_reservations_on_user_id_and_event_session_id", unique: true
     t.index ["user_id"], name: "index_reservations_on_user_id"
   end

@@ -1,0 +1,15 @@
+<h1><%= @reservation.user.name %> さん</h1>
+
+<p>明日開催予定のイベントをお知らせします。</p>
+
+<h2><%= @event.name %></h2>
+<ul>
+  <li>日時: <%= @event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %></li>
+  <li>場所: <%= @event_session.location %></li>
+</ul>
+
+<% if @event_session.description.present? %>
+  <p><%= @event_session.description %></p>
+<% end %>
+
+<p>Event Booking</p>

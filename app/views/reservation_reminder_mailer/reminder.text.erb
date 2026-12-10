@@ -1,0 +1,11 @@
+<%= @reservation.user.name %> さん
+
+明日開催予定のイベントをお知らせします。
+
+<%= @event.name %>
+日時: <%= @event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+場所: <%= @event_session.location %>
+
+<%= @event_session.description %>
+
+Event Booking
