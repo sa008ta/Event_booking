@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   get "verification", to: "authentication_screens#verification", as: :verification
   get "home", to: "authentication_screens#home", as: :home
   get "events/:event_id/event_sessions", to: "event_sessions#index", as: :event_sessions
+  get "event_sessions/:event_session_id/reservation", to: "reservations#new", as: :new_reservation
+  post "event_sessions/:event_session_id/reservation", to: "reservations#create", as: :reservation
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
