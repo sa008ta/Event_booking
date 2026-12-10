@@ -2,13 +2,15 @@
 
 <main>
   <header class="calendar-header">
-    <%= link_to "前月",
+    <%= link_to "‹",
       calendar_path(month: @month.prev_month.strftime("%Y-%m")),
-      class: "calendar-nav" %>
+      class: "calendar-nav",
+      aria: { label: "前月" } %>
     <h2><%= @month.strftime("%Y年%m月") %></h2>
-    <%= link_to "翌月",
+    <%= link_to "›",
       calendar_path(month: @month.next_month.strftime("%Y-%m")),
-      class: "calendar-nav" %>
+      class: "calendar-nav",
+      aria: { label: "翌月" } %>
   </header>
 
   <div class="calendar-grid" aria-label="<%= @month.strftime("%Y年%m月") %>のカレンダー">

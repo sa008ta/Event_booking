@@ -26,6 +26,8 @@ class CalendarsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h2", "2027年01月"
+    assert_select "a[aria-label='前月']", text: "‹"
+    assert_select "a[aria-label='翌月']", text: "›"
     assert_select "a[href=?]", schedule_path(date: "2027-01-23")
     assert_select ".calendar-item--reservation", text: "就職説明会"
     assert_select ".calendar-item", text: "企業研究"

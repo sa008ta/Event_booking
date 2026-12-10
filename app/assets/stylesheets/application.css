@@ -494,8 +494,16 @@ dd li + li {
 }
 
 .calendar-nav {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
   color: #2563eb;
+  background: #eff6ff;
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1;
   text-decoration: none;
 }
 
