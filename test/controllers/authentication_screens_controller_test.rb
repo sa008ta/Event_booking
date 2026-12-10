@@ -32,7 +32,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", verification_path, count: 0
   end
 
-  test "registration stores a hashed password and opens the blank screen" do
+  test "registration stores a hashed password and opens the event list" do
     assert_difference "User.count", 1 do
       post sign_up_url, params: { user: @attributes }
     end
@@ -43,7 +43,11 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to home_path
     follow_redirect!
     assert_response :success
-    assert_empty response.body
+    assert_select "article[data-event-id]", count: 3
+    assert_select "h4", "就職説明会"
+    assert_select "article[data-event-id='job_fair'] li", count: 2
+    assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
+    assert_select "article[data-event-id='job_fair'] dd", text: "95人"
   end
 
   test "invalid registration shows errors without creating a user" do
@@ -75,7 +79,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
       assert_redirected_to home_path
       follow_redirect!
       assert_response :success
-      assert_empty response.body
+      assert_select "article[data-event-id]", count: 3
     end
   end
 

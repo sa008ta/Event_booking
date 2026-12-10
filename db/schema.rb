@@ -10,7 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_11_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
+  create_table "event_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "event_id", null: false
+    t.datetime "start_at", null: false
+    t.integer "capacity", null: false
+    t.string "location", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id", "start_at"], name: "index_event_sessions_on_event_id_and_start_at"
+    t.index ["event_id"], name: "index_event_sessions_on_event_id"
+  end
+
+  create_table "events", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "event_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_events_on_event_id", unique: true
+  end
+
+  create_table "reservations", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "event_session_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_session_id"], name: "index_reservations_on_event_session_id"
+    t.index ["user_id", "event_session_id"], name: "index_reservations_on_user_id_and_event_session_id", unique: true
+    t.index ["user_id"], name: "index_reservations_on_user_id"
+  end
+
   create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "student_num", null: false
     t.string "name", null: false
@@ -18,7 +49,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_000000) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "role", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["student_num"], name: "index_users_on_student_num", unique: true
   end
+
+  add_foreign_key "event_sessions", "events"
+  add_foreign_key "reservations", "event_sessions"
+  add_foreign_key "reservations", "users"
 end

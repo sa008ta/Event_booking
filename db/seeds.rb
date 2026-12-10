@@ -7,3 +7,51 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+initial_events = [
+  {
+    event_id: "job_fair",
+    name: "就職説明会",
+    description: "20社が集まる就職説明会です。",
+    sessions: [
+      ["2027-01-23 10:00:00", 45, "東京ドーム", nil],
+      ["2027-01-24 13:00:00", 50, "大阪会場", "大阪開催回です。"]
+    ]
+  },
+  {
+    event_id: "school_information_session",
+    name: "学校説明会",
+    description: "学校のカリキュラムや入学までの流れを紹介します。",
+    sessions: [
+      ["2027-02-10 13:00:00", 60, "本校キャンパス", nil],
+      ["2027-02-11 18:00:00", 40, "オンライン", "オンライン開催回です。"]
+    ]
+  },
+  {
+    event_id: "career_seminar",
+    name: "キャリアセミナー",
+    description: "就職活動の進め方と面接対策を学びます。",
+    sessions: [
+      ["2027-02-20 15:00:00", 100, "オンライン", nil],
+      ["2027-02-21 15:00:00", 80, "東京会場", nil]
+    ]
+  }
+]
+
+initial_events.each do |attributes|
+  sessions = attributes.delete(:sessions)
+  event = Event.find_or_initialize_by(event_id: attributes[:event_id])
+  event.assign_attributes(attributes)
+  event.save!
+
+  sessions.each do |start_at, capacity, location, description|
+    event.event_sessions.find_or_initialize_by(start_at: Time.zone.parse(start_at)).tap do |event_session|
+      event_session.assign_attributes(
+        capacity: capacity,
+        location: location,
+        description: description
+      )
+      event_session.save!
+    end
+  end
+end

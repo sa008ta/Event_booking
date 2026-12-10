@@ -1,0 +1,35 @@
+job_fair_tokyo:
+  event: job_fair
+  start_at: 2027-01-23 10:00:00
+  capacity: 45
+  location: 東京ドーム
+
+job_fair_osaka:
+  event: job_fair
+  start_at: 2027-01-24 13:00:00
+  capacity: 50
+  location: 大阪会場
+
+school_campus:
+  event: school_information_session
+  start_at: 2027-02-10 13:00:00
+  capacity: 60
+  location: 本校キャンパス
+
+school_online:
+  event: school_information_session
+  start_at: 2027-02-11 18:00:00
+  capacity: 40
+  location: オンライン
+
+career_online:
+  event: career_seminar
+  start_at: 2027-02-20 15:00:00
+  capacity: 100
+  location: オンライン
+
+career_tokyo:
+  event: career_seminar
+  start_at: 2027-02-21 15:00:00
+  capacity: 80
+  location: 東京会場

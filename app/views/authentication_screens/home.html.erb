@@ -1,0 +1,41 @@
+<% content_for :title, "イベント一覧 - Event Booking" %>
+
+<main>
+  <header>
+    <h1>Event Booking</h1>
+    <h2>イベント一覧</h2>
+  </header>
+
+  <% if @events.empty? %>
+    <p role="status">該当するイベントが見つかりませんでした</p>
+  <% else %>
+    <section aria-labelledby="event-list-title">
+      <h3 id="event-list-title">募集中のイベント</h3>
+
+      <% @events.each do |event| %>
+        <article data-event-id="<%= event.event_id %>">
+          <h4><%= event.name %></h4>
+          <p><%= event.description %></p>
+
+          <dl>
+            <dt>開催日時・開催場所</dt>
+            <dd>
+              <ul>
+                <% event.event_sessions.each do |event_session| %>
+                  <li>
+                    <time datetime="<%= event_session.start_at.iso8601 %>">
+                      <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+                    </time>
+                    ・<%= event_session.location %>
+                  </li>
+                <% end %>
+              </ul>
+            </dd>
+            <dt>合計定員</dt>
+            <dd><%= event.total_capacity %>人</dd>
+          </dl>
+        </article>
+      <% end %>
+    </section>
+  <% end %>
+</main>

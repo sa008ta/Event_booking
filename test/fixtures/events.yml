@@ -1,0 +1,14 @@
+job_fair:
+  event_id: job_fair
+  name: 就職説明会
+  description: 20社が集まる就職説明会です。
+
+school_information_session:
+  event_id: school_information_session
+  name: 学校説明会
+  description: 学校のカリキュラムや入学までの流れを紹介します。
+
+career_seminar:
+  event_id: career_seminar
+  name: キャリアセミナー
+  description: 就職活動の進め方と面接対策を学びます。
