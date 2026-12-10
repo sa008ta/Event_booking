@@ -35,3 +35,33 @@ SC-03の開催回一覧では、各開催回の日時・場所・定員・残席
 ```sh
 bin/rails test test/controllers/authentication_screens_controller_test.rb
 ```
+
+## 前日リマインド
+
+開催日の前日9:00に、以下のタスクを1日1回実行してください。
+
+```sh
+bin/rails reminders:send
+```
+
+Linux cronの例（Asia/Tokyo）:
+
+```cron
+CRON_TZ=Asia/Tokyo
+0 9 * * * cd /path/to/event_booking && bin/rails reminders:send
+```
+
+無料のGmail SMTPを使う場合は、Gmailでアプリパスワードを作成し、`.env` に
+以下を設定します。実パスワードやアプリパスワードはGitに入れません。
+
+```dotenv
+SMTP_ADDRESS=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your_account@gmail.com
+SMTP_PASSWORD=your_google_app_password
+SMTP_DOMAIN=gmail.com
+MAIL_FROM=Event Booking <your_account@gmail.com>
+```
+
+SMTP未設定の開発環境では、メールは `tmp/mail` に保存されます。
+メール認証はこの機能とは別で、未実装のままです。
