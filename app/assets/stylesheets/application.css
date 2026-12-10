@@ -167,6 +167,23 @@ article {
   font-size: 1.45rem;
 }
 
+.favorite-button--active {
+  color: #d97706;
+  border-color: #fbbf24;
+  background: #fffbeb;
+}
+
+.favorite-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.favorite-card h4,
+.favorite-card p {
+  margin-top: 0;
+}
 .event-card h4,
 .event-session-card h4 {
   padding-right: 48px;
