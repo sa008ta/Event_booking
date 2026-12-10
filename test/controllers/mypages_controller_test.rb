@@ -21,7 +21,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".profile-summary", count: 0
     assert_select "a[href=?]", account_path
     assert_select "a[href=?]", my_reservations_path
-    assert_select ".mypage-menu-item--disabled", text: /お気に入り.*準備中/m
+    assert_select "a[href=?]", favorites_path, text: /お気に入り/
     assert_select "form[action=?]", logout_path
   end
 

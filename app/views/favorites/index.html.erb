@@ -1,0 +1,55 @@
+<% content_for :title, "お気に入り - Event Booking" %>
+
+<main>
+  <header>
+    <h2>お気に入り</h2>
+  </header>
+
+  <section aria-labelledby="favorite-events-title">
+    <h3 id="favorite-events-title">お気に入りのイベント</h3>
+    <% if @event_favorites.empty? %>
+      <p role="status">お気に入りに登録されたイベントはありません。</p>
+    <% else %>
+      <% @event_favorites.each do |favorite| %>
+        <% event = favorite.favoritable %>
+        <article class="favorite-card" data-favorite-id="<%= favorite.id %>">
+          <div>
+            <h4><%= event.name %></h4>
+            <p><%= event.description %></p>
+            <%= link_to "開催回を見る", event_sessions_path(event_id: event.event_id) %>
+          </div>
+          <%= button_to "お気に入り解除", favorite_path(id: favorite.id),
+            method: :delete,
+            class: "secondary-action" %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section aria-labelledby="favorite-sessions-title">
+    <h3 id="favorite-sessions-title">お気に入りの開催回</h3>
+    <% if @event_session_favorites.empty? %>
+      <p role="status">お気に入りに登録された開催回はありません。</p>
+    <% else %>
+      <% @event_session_favorites.each do |favorite| %>
+        <% event_session = favorite.favoritable %>
+        <article class="favorite-card" data-favorite-id="<%= favorite.id %>">
+          <div>
+            <h4><%= event_session.event.name %></h4>
+            <p>
+              <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+              ・<%= event_session.location %>
+            </p>
+            <%= link_to "開催回一覧を見る",
+              event_sessions_path(event_id: event_session.event.event_id) %>
+          </div>
+          <%= button_to "お気に入り解除", favorite_path(id: favorite.id),
+            method: :delete,
+            class: "secondary-action" %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <%= link_to "マイページへ戻る", mypage_path, class: "back-link" %>
+</main>

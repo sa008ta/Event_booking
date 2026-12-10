@@ -22,6 +22,9 @@ Rails.application.routes.draw do
   delete "logout", to: "authentication_screens#destroy_session", as: :logout
   get "my_reservations", to: "user_reservations#index", as: :my_reservations
   delete "my_reservations/:id", to: "user_reservations#destroy", as: :cancel_reservation
+  get "favorites", to: "favorites#index", as: :favorites
+  post "favorites", to: "favorites#create"
+  delete "favorites/:id", to: "favorites#destroy", as: :favorite
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

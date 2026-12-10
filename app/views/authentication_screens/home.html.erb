@@ -15,10 +15,19 @@
 
       <% @events.each do |event| %>
         <article class="event-card" data-event-id="<%= event.event_id %>">
-          <button class="favorite-button" type="button" disabled
-            aria-label="<%= event.name %>をお気に入り登録（準備中）">
-            <span aria-hidden="true">☆</span>
-          </button>
+          <% favorite = current_user.favorites.find_by(favoritable: event) %>
+          <% if favorite %>
+            <%= button_to "★", favorite_path(id: favorite.id),
+              method: :delete,
+              class: "favorite-button favorite-button--active",
+              aria: { label: "#{event.name}をお気に入り解除" } %>
+          <% else %>
+            <%= button_to "☆", favorites_path,
+              method: :post,
+              params: { favoritable_type: "Event", favoritable_id: event.id },
+              class: "favorite-button",
+              aria: { label: "#{event.name}をお気に入り登録" } %>
+          <% end %>
           <h4><%= event.name %></h4>
           <p><%= event.description %></p>
 

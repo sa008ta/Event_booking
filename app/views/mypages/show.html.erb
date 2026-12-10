@@ -14,10 +14,10 @@
       <span>予約一覧</span>
       <span aria-hidden="true">›</span>
     <% end %>
-    <span class="mypage-menu-item mypage-menu-item--disabled">
+    <%= link_to favorites_path, class: "mypage-menu-item" do %>
       <span>お気に入り</span>
-      <span aria-hidden="true">準備中</span>
-    </span>
+      <span aria-hidden="true">›</span>
+    <% end %>
   </nav>
 
   <%= button_to "ログアウト", logout_path,
