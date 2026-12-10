@@ -11,11 +11,14 @@ class AuthenticationScreensController < ApplicationController
   end
 
   def create_user
-    @user = User.new(user_params)
+    @user = User.new(user_params.merge(email_verified_at: nil))
+    @user.requires_email_verification = true
     if @user.save
+      code = @user.issue_verification_code!
+      EmailVerificationMailer.with(user: @user, code: code).verification_code.deliver_now
       reset_session
-      session[:user_id] = @user.id
-      redirect_to home_path
+      session[:pending_verification_user_id] = @user.id
+      redirect_to verification_path
     else
       render :sign_up, status: :unprocessable_entity
     end
@@ -31,10 +34,14 @@ class AuthenticationScreensController < ApplicationController
     user = User.find_by(student_num: identifier)
     user ||= User.find_by(email: identifier.downcase)
 
-    if user&.authenticate(password)
+    if user&.authenticate(password) && user.email_verified?
       reset_session
       session[:user_id] = user.id
       redirect_to home_path
+    elsif user&.authenticate(password)
+      reset_session
+      session[:pending_verification_user_id] = user.id
+      redirect_to verification_path, notice: "メール認証を完了してください"
     else
       @login_error = "メールアドレス・学籍番号かパスワードが違います"
       render :login, status: :unprocessable_entity
@@ -47,6 +54,37 @@ class AuthenticationScreensController < ApplicationController
   end
 
   def verification
+    @user = pending_verification_user
+    redirect_to sign_up_path unless @user
+  end
+
+  def verify_email
+    @user = pending_verification_user
+    unless @user
+      redirect_to sign_up_path
+      return
+    end
+
+    if @user.verify_email(params.dig(:verification, :code).to_s.strip)
+      reset_session
+      session[:user_id] = @user.id
+      redirect_to home_path
+    else
+      @verification_error = "認証コードが違うか、有効期限が切れています"
+      render :verification, status: :unprocessable_entity
+    end
+  end
+
+  def resend_verification
+    @user = pending_verification_user
+    unless @user
+      redirect_to sign_up_path
+      return
+    end
+
+    code = @user.issue_verification_code!
+    EmailVerificationMailer.with(user: @user, code: code).verification_code.deliver_now
+    redirect_to verification_path, notice: "#{@user.email} に認証コードを再送しました"
   end
 
   def home
@@ -124,5 +162,9 @@ class AuthenticationScreensController < ApplicationController
 
   def user_params
     params.require(:user).permit(:student_num, :name, :email, :password, :password_confirmation)
+  end
+
+  def pending_verification_user
+    User.find_by(id: session[:pending_verification_user_id], email_verified_at: nil)
   end
 end

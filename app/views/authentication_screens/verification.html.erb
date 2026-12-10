@@ -1,15 +1,37 @@
 <% content_for :title, "メール認証 - Event Booking" %>
 
-<h1>Event Booking</h1>
-<h2>メール認証</h2>
-<p>メール認証機能は未実装です。</p>
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="verification-title">
+    <div class="auth-brand">
+      <span class="auth-logo" aria-hidden="true">EB</span>
+      <span>Event Booking</span>
+    </div>
+    <h1 id="verification-title">メール認証</h1>
+    <p class="auth-intro">
+      <strong><%= @user.email %></strong> に送信した6桁の認証コードを入力してください。
+    </p>
 
-<%= form_with scope: :verification, url: verification_path do |form| %>
-  <div>
-    <%= form.label :code, "認証コード" %>
-    <%= form.text_field :code, autocomplete: "one-time-code", required: true %>
-  </div>
-  <%= form.submit "認証", disabled: true %>
-<% end %>
+    <% if @verification_error.present? %>
+      <p class="auth-error" role="alert"><%= @verification_error %></p>
+    <% end %>
 
-<p><%= link_to "新規登録へ戻る", sign_up_path %></p>
+    <%= form_with scope: :verification, url: verification_path, class: "auth-form" do |form| %>
+      <div class="auth-field">
+        <%= form.label :code, "認証コード" %>
+        <%= form.text_field :code,
+          autocomplete: "one-time-code",
+          inputmode: "numeric",
+          maxlength: 6,
+          pattern: "[0-9]{6}",
+          required: true %>
+      </div>
+      <%= form.submit "認証してログイン", class: "auth-submit" %>
+    <% end %>
+
+    <%= button_to "認証コードを再送",
+      resend_verification_path,
+      class: "auth-resend-button",
+      form: { class: "auth-resend-form" } %>
+    <p class="auth-link"><%= link_to "ログイン画面へ", login_path %></p>
+  </section>
+</main>
