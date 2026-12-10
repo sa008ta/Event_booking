@@ -1,0 +1,39 @@
+<% content_for :title, "カレンダー - Event Booking" %>
+
+<main>
+  <header class="calendar-header">
+    <%= link_to "前月",
+      calendar_path(month: @month.prev_month.strftime("%Y-%m")),
+      class: "calendar-nav" %>
+    <h2><%= @month.strftime("%Y年%m月") %></h2>
+    <%= link_to "翌月",
+      calendar_path(month: @month.next_month.strftime("%Y-%m")),
+      class: "calendar-nav" %>
+  </header>
+
+  <div class="calendar-grid" aria-label="<%= @month.strftime("%Y年%m月") %>のカレンダー">
+    <% %w[日 月 火 水 木 金 土].each do |weekday| %>
+      <div class="calendar-weekday"><%= weekday %></div>
+    <% end %>
+
+    <% calendar_start = @month.beginning_of_month.beginning_of_week(:sunday) %>
+    <% calendar_end = @month.end_of_month.end_of_week(:sunday) %>
+    <% calendar_start.upto(calendar_end) do |date| %>
+      <% schedules = @schedules.select { |schedule| schedule.start_at.to_date == date } %>
+      <% reservations = @reservations.select { |reservation| reservation.event_session.start_at.to_date == date } %>
+      <%= link_to schedule_path(date: date),
+        class: "calendar-day #{"calendar-day--outside" unless date.month == @month.month}",
+        aria: { label: "#{date.strftime("%Y年%m月%d日")}の予定" } do %>
+        <span class="calendar-date"><%= date.day %></span>
+        <% reservations.each do |reservation| %>
+          <span class="calendar-item calendar-item--reservation">
+            <%= reservation.event_session.event.name %>
+          </span>
+        <% end %>
+        <% schedules.each do |schedule| %>
+          <span class="calendar-item"><%= schedule.title %></span>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</main>

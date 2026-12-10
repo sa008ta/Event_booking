@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :reservations, dependent: :destroy
+  has_many :personal_schedules, dependent: :destroy
 
   normalizes :student_num, with: ->(value) { value.strip }
   normalizes :email, with: ->(value) { value.strip.downcase }

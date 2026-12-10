@@ -9,7 +9,11 @@ Rails.application.routes.draw do
   get "events/:event_id/event_sessions", to: "event_sessions#index", as: :event_sessions
   get "event_sessions/:event_session_id/reservation", to: "reservations#new", as: :new_reservation
   post "event_sessions/:event_session_id/reservation", to: "reservations#create", as: :reservation
-  get "calendar", to: "placeholder_screens#calendar", as: :calendar
+  get "calendar", to: "calendars#show", as: :calendar
+  get "calendar/:date", to: "schedules#show", as: :schedule
+  post "calendar/:date/schedules", to: "schedules#create", as: :schedules
+  patch "calendar/:date/schedules/:id", to: "schedules#update"
+  delete "calendar/:date/schedules/:id", to: "schedules#destroy", as: :personal_schedule
   get "mypage", to: "mypages#show", as: :mypage
   get "account", to: "accounts#show", as: :account
   get "account/edit", to: "accounts#edit", as: :edit_account

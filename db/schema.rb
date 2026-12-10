@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_000200) do
   create_table "event_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.datetime "start_at", null: false
@@ -30,6 +30,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_events_on_event_id", unique: true
+  end
+
+  create_table "personal_schedules", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title", null: false
+    t.datetime "start_at", null: false
+    t.text "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "start_at"], name: "index_personal_schedules_on_user_id_and_start_at"
+    t.index ["user_id"], name: "index_personal_schedules_on_user_id"
   end
 
   create_table "reservations", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -55,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
   end
 
   add_foreign_key "event_sessions", "events"
+  add_foreign_key "personal_schedules", "users"
   add_foreign_key "reservations", "event_sessions"
   add_foreign_key "reservations", "users"
 end
