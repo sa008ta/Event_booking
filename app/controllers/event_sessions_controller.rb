@@ -13,7 +13,12 @@ class EventSessionsController < ApplicationController
   def filtered_sessions
     sessions = @event.event_sessions
     sessions = sessions.where("location LIKE ?", "%#{location_filter}%") if location_filter.present?
-    sessions = sessions.where(start_at: date_filter.beginning_of_day...(date_filter + 1.day).beginning_of_day) if date_filter
+    sessions = sessions.where("start_at >= ?", start_date_filter.beginning_of_day) if start_date_filter
+    sessions = sessions.where("start_at < ?", (end_date_filter + 1.day).beginning_of_day) if end_date_filter
+    sessions = sessions.where(
+      start_at: month_filter.beginning_of_month...month_filter.next_month.beginning_of_month
+    ) if month_filter
+    sessions = sessions.where("DAYOFWEEK(start_at) = ?", weekday_filter + 1) if weekday_filter
     sessions = sessions.where("capacity >= ?", minimum_capacity) if minimum_capacity
     return sessions if search_keyword.blank?
 
@@ -29,10 +34,26 @@ class EventSessionsController < ApplicationController
     params[:location].to_s.strip
   end
 
-  def date_filter
-    Date.parse(params[:date].to_s)
+  def start_date_filter
+    Date.parse(params[:start_date].to_s)
   rescue Date::Error
     nil
+  end
+
+  def end_date_filter
+    Date.parse(params[:end_date].to_s)
+  rescue Date::Error
+    nil
+  end
+
+  def month_filter
+    Date.strptime("#{params[:month]}-01", "%Y-%m-%d")
+  rescue Date::Error
+    nil
+  end
+
+  def weekday_filter
+    Integer(params[:weekday], exception: false)&.then { |value| value if value.between?(0, 6) }
   end
 
   def minimum_capacity

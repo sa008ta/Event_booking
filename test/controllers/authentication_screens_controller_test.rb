@@ -68,7 +68,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-event-id='job_fair']", text: /残席.*94人 \/ 95人/m
   end
 
-  test "event list filters by keyword location date and capacity" do
+  test "event list filters by keyword location date range month weekday and capacity" do
     User.create!(@attributes)
     post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
 
@@ -76,7 +76,10 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
       params: {
         keyword: "就職",
         location: "大阪",
-        date: "2027-01-24",
+        start_date: "2027-01-20",
+        end_date: "2027-01-31",
+        month: "2027-01",
+        weekday: 0,
         minimum_capacity: 50
       }
 
@@ -216,7 +219,10 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     get event_sessions_url(event_id: "job_fair"),
       params: {
         location: "大阪",
-        date: "2027-01-24",
+        start_date: "2027-01-20",
+        end_date: "2027-01-31",
+        month: "2027-01",
+        weekday: 0,
         minimum_capacity: 50
       }
 
