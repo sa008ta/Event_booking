@@ -68,6 +68,36 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-event-id='job_fair']", text: /残席.*94人 \/ 95人/m
   end
 
+  test "event list filters by keyword location date range month weekday and capacity" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get home_url,
+      params: {
+        keyword: "就職",
+        location: "大阪",
+        start_date: "2027-01-20",
+        end_date: "2027-01-31",
+        month: "2027-01",
+        weekday: 0,
+        minimum_capacity: 50
+      }
+
+    assert_response :success
+    assert_select "article[data-event-id]", count: 1
+    assert_select "article[data-event-id='job_fair']"
+  end
+
+  test "event list shows no results for unmatched filters" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get home_url, params: { keyword: "存在しないイベント" }
+
+    assert_response :success
+    assert_select "[role=status]", text: "該当するイベントが見つかりませんでした"
+  end
+
   test "invalid registration shows errors without creating a user" do
     User.create!(@attributes)
     assert_no_difference "User.count" do
@@ -180,6 +210,35 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     get event_sessions_url(event_id: "job_fair")
 
     assert_select "article[data-event-session-id='#{event_session.id}']", text: /満席.*0人/m
+  end
+
+  test "session list filters only matching sessions" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair"),
+      params: {
+        location: "大阪",
+        start_date: "2027-01-20",
+        end_date: "2027-01-31",
+        month: "2027-01",
+        weekday: 0,
+        minimum_capacity: 50
+      }
+
+    assert_response :success
+    assert_select "article[data-event-session-id]", count: 1
+    assert_select "article[data-event-session-id='#{event_sessions(:job_fair_osaka).id}']"
+  end
+
+  test "session list shows no results for unmatched filters" do
+    User.create!(@attributes)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair"), params: { location: "存在しない場所" }
+
+    assert_response :success
+    assert_select "[role=status]", text: "該当する開催回が見つかりませんでした"
   end
 
   test "session list requires a logged in user" do

@@ -10,13 +10,16 @@
     <%= link_to "イベント一覧へ戻る", home_path, class: "back-link" %>
   </section>
 
-  <% if @event.event_sessions.empty? %>
-    <p role="status">現在、開催予定はありません</p>
+  <%= render "shared/filter_form",
+    url: event_sessions_path(event_id: @event.event_id) %>
+
+  <% if @event_sessions.empty? %>
+    <p role="status">該当する開催回が見つかりませんでした</p>
   <% else %>
     <section class="event-session-list" aria-labelledby="event-session-list-title">
       <h3 id="event-session-list-title">開催回一覧</h3>
 
-      <% @event.event_sessions.each do |event_session| %>
+      <% @event_sessions.each do |event_session| %>
         <article class="event-session-card"
           data-event-session-id="<%= event_session.id %>">
           <button class="favorite-button" type="button" disabled
