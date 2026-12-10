@@ -29,9 +29,9 @@
   </section>
 
   <section class="day-section" aria-labelledby="personal-title">
-    <h3 id="personal-title">個人予定</h3>
+    <h3 id="personal-title">その他の予定</h3>
     <% if @personal_schedules.empty? %>
-      <p>個人予定はありません。</p>
+      <p>その他の予定はありません。</p>
     <% else %>
       <% @personal_schedules.each do |schedule| %>
         <article class="day-item">
