@@ -1,0 +1,60 @@
+<% content_for :title, "予約一覧 - Event Booking" %>
+
+<main>
+  <header>
+    <h2>予約一覧</h2>
+  </header>
+
+  <section aria-labelledby="upcoming-title">
+    <h3 id="upcoming-title">予約中のイベント</h3>
+    <% if @upcoming_reservations.empty? %>
+      <p role="status">予約中のイベントはありません。</p>
+    <% else %>
+      <% @upcoming_reservations.each do |reservation| %>
+        <% event_session = reservation.event_session %>
+        <article class="reservation-list-card" data-reservation-id="<%= reservation.id %>">
+          <span class="reservation-status">予約確定</span>
+          <h4><%= event_session.event.name %></h4>
+          <p>
+            <time datetime="<%= event_session.start_at.iso8601 %>">
+              <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+            </time>
+            ・<%= event_session.location %>
+          </p>
+          <%= button_to "予約をキャンセル",
+            cancel_reservation_path(id: reservation.id),
+            method: :delete,
+            class: "cancel-action",
+            form: {
+              data: {
+                turbo_confirm: "この予約をキャンセルしますか？"
+              }
+            } %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section aria-labelledby="past-title">
+    <h3 id="past-title">過去の参加履歴</h3>
+    <% if @past_reservations.empty? %>
+      <p role="status">参加履歴はありません。</p>
+    <% else %>
+      <% @past_reservations.each do |reservation| %>
+        <% event_session = reservation.event_session %>
+        <article class="reservation-list-card" data-reservation-id="<%= reservation.id %>">
+          <span class="reservation-status reservation-status--past">参加済み</span>
+          <h4><%= event_session.event.name %></h4>
+          <p>
+            <time datetime="<%= event_session.start_at.iso8601 %>">
+              <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
+            </time>
+            ・<%= event_session.location %>
+          </p>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+
+  <%= link_to "マイページへ戻る", mypage_path, class: "back-link" %>
+</main>

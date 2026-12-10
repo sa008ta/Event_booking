@@ -1,0 +1,35 @@
+<% content_for :title, "アカウント情報 - Event Booking" %>
+
+<main>
+  <header>
+    <h2>アカウント情報</h2>
+  </header>
+
+  <section class="account-summary">
+    <dl>
+      <dt>学籍番号</dt>
+      <dd><%= @user.student_num %></dd>
+      <dt>氏名</dt>
+      <dd><%= @user.name %></dd>
+      <dt>メールアドレス</dt>
+      <dd><%= @user.email %></dd>
+    </dl>
+
+    <%= link_to "編集する", edit_account_path, class: "primary-action" %>
+  </section>
+
+  <section class="danger-zone" aria-labelledby="danger-zone-title">
+    <h3 id="danger-zone-title">アカウント削除</h3>
+    <p>アカウントを削除すると、予約もすべて削除されます。この操作は取り消せません。</p>
+    <%= button_to "アカウントを削除", account_path,
+      method: :delete,
+      class: "danger-action",
+      form: {
+        data: {
+          turbo_confirm: "アカウントとすべての予約を削除しますか？"
+        }
+      } %>
+  </section>
+
+  <%= link_to "マイページへ戻る", mypage_path, class: "back-link" %>
+</main>

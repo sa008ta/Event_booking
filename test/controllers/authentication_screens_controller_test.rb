@@ -55,6 +55,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-event-id='job_fair']", text: /東京ドーム.*大阪会場/m
     assert_select "article[data-event-id='job_fair'] dd", text: "95人 / 95人"
     assert_select "article[data-event-id='job_fair'] dt", text: "残席"
+    assert_select "article[data-event-id='job_fair'] .favorite-button[disabled]"
   end
 
   test "event list totals remaining capacity across sessions" do
@@ -164,6 +165,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "就職説明会"
     assert_select "article[data-event-session-id]", count: 2
+    assert_select "article[data-event-session-id] .favorite-button[disabled]", count: 2
     assert_select "article[data-event-session-id='#{event_session.id}']", text: /受付中.*東京ドーム.*45人.*44人/m
     assert_select "a[href=?]", home_path, text: "イベント一覧へ戻る"
   end
@@ -186,16 +188,19 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
-  test "footer destinations require login and show placeholders" do
+  test "footer destinations require login and render their screens" do
     User.create!(@attributes)
     post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
 
-    [ [ calendar_url, "カレンダー" ], [ mypage_url, "マイページ" ] ].each do |url, heading|
-      get url
-      assert_response :success
-      assert_select "h2", heading
-      assert_select "[role=status]", text: /準備中/
-      assert_select ".app-footer"
-    end
+    get calendar_url
+    assert_response :success
+    assert_select "h2", "カレンダー"
+    assert_select "[role=status]", text: /準備中/
+    assert_select ".app-footer"
+
+    get mypage_url
+    assert_response :success
+    assert_select "h2", "マイページ"
+    assert_select ".app-footer"
   end
 end

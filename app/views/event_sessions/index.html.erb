@@ -19,6 +19,10 @@
       <% @event.event_sessions.each do |event_session| %>
         <article class="event-session-card"
           data-event-session-id="<%= event_session.id %>">
+          <button class="favorite-button" type="button" disabled
+            aria-label="この開催回をお気に入り登録（準備中）">
+            <span aria-hidden="true">☆</span>
+          </button>
           <div class="event-session-heading">
             <h4>
               <time datetime="<%= event_session.start_at.iso8601 %>">
