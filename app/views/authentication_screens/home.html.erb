@@ -30,8 +30,8 @@
                 <% end %>
               </ul>
             </dd>
-            <dt>合計定員</dt>
-            <dd><%= event.total_capacity %>人</dd>
+            <dt>残席</dt>
+            <dd><%= event.total_remaining_capacity %>人 / <%= event.total_capacity %>人</dd>
           </dl>
 
           <%= link_to "開催回を見る", event_sessions_path(event_id: event.event_id),
