@@ -9,6 +9,7 @@
     <h1 id="verification-title">メール認証</h1>
     <p class="auth-intro">
       <strong><%= @user.email %></strong> に送信した6桁の認証コードを入力してください。
+      認証コードの有効期限は15分です。
     </p>
 
     <% if @verification_error.present? %>

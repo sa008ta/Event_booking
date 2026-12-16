@@ -5,7 +5,7 @@ class EmailVerificationMailer < ApplicationMailer
 
     mail(
       to: @user.email,
-      subject: "【Event Booking】メール認証コード"
+      subject: "【Event Booking】メール認証コード（15分間有効）"
     )
   end
 end

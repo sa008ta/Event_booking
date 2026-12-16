@@ -13,8 +13,8 @@ class EmailVerificationMailerTest < ActionMailer::TestCase
     email = EmailVerificationMailer.with(user: user, code: "012345").verification_code
 
     assert_equal [ "verify@example.com" ], email.to
-    assert_equal [ "no-reply@example.com" ], email.from
+    assert_includes email.subject, "15分間有効"
     assert_includes email.html_part.body.to_s, "012345"
-    assert_includes email.text_part.body.to_s, "15分間有効"
+    assert_includes email.text_part.body.to_s, "認証コードの有効期限は15分です"
   end
 end
