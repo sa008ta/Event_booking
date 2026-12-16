@@ -19,7 +19,7 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h3", "就職説明会"
-    assert_select "dl", text: /東京ドーム.*45人/m
+    assert_select "dl", text: /東京ドーム.*2027年01月16日 23:59.*45人/m
     assert_select "dl", text: /JS2501.*予約太郎.*reservation@example.com/m
     assert_select "input[type='submit']", count: 0
     assert_select "button[type='submit']", text: "予約を確定する"
@@ -70,6 +70,19 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_select "[role=alert]", text: "満席のため予約できません"
+  end
+
+  test "closed event session cannot be reserved" do
+    login
+    @event_session.update!(closing_date: 1.minute.ago)
+
+    assert_no_difference "Reservation.count" do
+      post reservation_url(event_session_id: @event_session.id)
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "[role=alert]", text: "募集締め切り後のため予約できません"
+    assert_select "button[disabled]", text: "予約を確定する"
   end
 
   test "reservation requires a logged in user" do

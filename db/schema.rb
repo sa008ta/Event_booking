@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_000500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_000000) do
   create_table "event_sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.datetime "start_at", null: false
@@ -19,6 +19,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000500) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "closing_date", null: false
+    t.index ["closing_date"], name: "index_event_sessions_on_closing_date"
     t.index ["event_id", "start_at"], name: "index_event_sessions_on_event_id_and_start_at"
     t.index ["event_id"], name: "index_event_sessions_on_event_id"
   end
@@ -82,9 +84,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000500) do
     t.index ["student_num"], name: "index_users_on_student_num", unique: true
   end
 
-  add_foreign_key "event_sessions", "events"
-  add_foreign_key "favorites", "users"
-  add_foreign_key "personal_schedules", "users"
-  add_foreign_key "reservations", "event_sessions"
-  add_foreign_key "reservations", "users"
+  add_foreign_key "event_sessions", "events", name: "fk_event_sessions_events"
+  add_foreign_key "favorites", "users", name: "fk_favorites_users"
+  add_foreign_key "personal_schedules", "users", name: "fk_personal_schedules_users"
+  add_foreign_key "reservations", "event_sessions", name: "fk_reservations_event_sessions"
+  add_foreign_key "reservations", "users", name: "fk_reservations_users"
 end

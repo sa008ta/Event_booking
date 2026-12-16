@@ -22,6 +22,12 @@
       </dd>
       <dt>開催場所</dt>
       <dd><%= @event_session.location %></dd>
+      <dt>募集締め切り</dt>
+      <dd>
+        <time datetime="<%= @event_session.closing_date.iso8601 %>">
+          <%= @event_session.closing_date.strftime("%Y年%m月%d日 %H:%M") %>
+        </time>
+      </dd>
       <% if @event_session.description.present? %>
         <dt>開催回について</dt>
         <dd><%= @event_session.description %></dd>
