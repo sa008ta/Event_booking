@@ -51,8 +51,14 @@
                 <%= event_session.start_at.strftime("%Y年%m月%d日 %H:%M") %>
               </time>
             </h4>
-            <span class="availability <%= "availability--full" if event_session.full? %>">
-              <%= event_session.full? ? "満席" : "受付中" %>
+            <span class="availability <%= "availability--full" unless event_session.reservable? %>">
+              <%= if event_session.closed?
+                    "受付終了"
+                  elsif event_session.full?
+                    "満席"
+                  else
+                    "受付中"
+                  end %>
             </span>
           </div>
 
@@ -63,13 +69,21 @@
           <dl>
             <dt>開催場所</dt>
             <dd><%= event_session.location %></dd>
+            <dt>募集締め切り</dt>
+            <dd>
+              <time datetime="<%= event_session.closing_date.iso8601 %>">
+                <%= event_session.closing_date.strftime("%Y年%m月%d日 %H:%M") %>
+              </time>
+            </dd>
             <dt>定員</dt>
             <dd><%= event_session.capacity %>人</dd>
             <dt>残席</dt>
             <dd><%= event_session.remaining_capacity %>人</dd>
           </dl>
 
-          <% if event_session.full? %>
+          <% if event_session.closed? %>
+            <button class="reservation-action" type="button" disabled>受付終了</button>
+          <% elsif event_session.full? %>
             <button class="reservation-action" type="button" disabled>満席</button>
           <% elsif event_session.reservations.exists?(user: current_user) %>
             <button class="reservation-action" type="button" disabled>予約済み</button>

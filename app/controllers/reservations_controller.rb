@@ -36,6 +36,8 @@ class ReservationsController < ApplicationController
   def reservation_error
     if @event_session.reservations.exists?(user: current_user)
       "すでにこの開催回を予約しています"
+    elsif @event_session.closed?
+      "募集締め切り後のため予約できません"
     elsif @event_session.reservations.count >= @event_session.capacity
       "満席のため予約できません"
     end

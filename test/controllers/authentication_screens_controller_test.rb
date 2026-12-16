@@ -230,6 +230,7 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "就職説明会"
     assert_select "article[data-event-session-id]", count: 2
+    assert_select "article[data-event-session-id]", text: /募集締め切り.*2027年01月16日 23:59/m
     assert_select "article[data-event-session-id] button.favorite-button:not([disabled])",
       count: 2,
       text: "☆"
@@ -247,6 +248,19 @@ class AuthenticationScreensControllerTest < ActionDispatch::IntegrationTest
     get event_sessions_url(event_id: "job_fair")
 
     assert_select "article[data-event-session-id='#{event_session.id}']", text: /満席.*0人/m
+  end
+
+  test "session list closes booking after the deadline" do
+    User.create!(@attributes)
+    event_session = event_sessions(:job_fair_tokyo)
+    event_session.update!(closing_date: 1.minute.ago)
+    post login_url, params: { session: { identifier: "JS2500", password: @attributes[:password] } }
+
+    get event_sessions_url(event_id: "job_fair")
+
+    assert_select "article[data-event-session-id='#{event_session.id}']", text: /受付終了/
+    assert_select "article[data-event-session-id='#{event_session.id}'] button[disabled]",
+      text: "受付終了"
   end
 
   test "session list filters only matching sessions" do
